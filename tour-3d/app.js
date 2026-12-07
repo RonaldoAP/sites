@@ -63,6 +63,15 @@ const TYP = {
   c4: { short: 'Cobertura 4 suítes', name: 'Cobertura duplex 4 suítes', area: 214, s: 4, vagas: 3, where: '14º e 15º · finais 03 e 04', desc: 'Dois pavimentos e terraço com piscina privativa.' },
 };
 const TYP_ORDER = ['loft', 'd2', 'd3', 'gar', 'c3', 'c4'];
+const PHOTOS = {
+  loft: ['Estar com varanda', 'Cozinha integrada', 'Suíte'],
+  d2: ['Estar e jantar com varanda', 'Cozinha', 'Suíte'],
+  d3: ['Estar e jantar', 'Varanda gourmet', 'Suíte master'],
+  gar: ['Estar aberto para o jardim', 'Varanda coberta com cozinha', 'Suíte com saída para o jardim'],
+  c3: ['Estar com pé-direito duplo', 'Terraço gourmet', 'Suíte do pavimento superior'],
+  c4: ['Estar com pé-direito duplo', 'Terraço com piscina', 'Suíte master'],
+};
+const photoList = k => PHOTOS[k].map((cap, i) => ({ f: `${k}-${i + 1}`, cap }));
 const FACE = {
   1: { face: 'Sul e leste', sol: 'Manhã', txt: 'Sol da manhã, mais suave, e varanda fresca à tarde.', h: 8 },
   2: { face: 'Sul e oeste', sol: 'Tarde', txt: 'Sol do fim da tarde na varanda, para quem chega depois do trabalho.', h: 16.5 },
@@ -76,13 +85,13 @@ const TOWERS = [
   { id: 'N', name: 'Torre Nascente', cx: 24, cz: -10 },
 ];
 const SPOTS = [
-  { t: 'Piscina com raia de 16 m', d: 'Deck de madeira, prainha e piscina infantil aquecida.', m: 'Deck de 420 m²', p: [0, 1.4, 23.5] },
-  { t: 'Salão de festas', d: 'Cozinha de apoio e portas que abrem por inteiro para o jardim.', m: '120 m² · até 80 pessoas', p: [-32, 4.6, 31] },
-  { t: 'Academia e spa', d: 'Musculação, sala de pilates, sauna seca e vestiários.', m: '140 m²', p: [32, 4.6, 31] },
-  { t: 'Playground', d: 'Piso emborrachado, brinquedos de madeira e sombra das árvores.', m: '70 m²', p: [-16, 2.6, 40] },
-  { t: 'Pet place', d: 'Área cercada com obstáculos, bebedouro e ducha.', m: '63 m²', p: [17, 1.4, 40] },
-  { t: 'Praça do fogo', d: 'Lareira externa entre as torres, com bancos para as noites frias.', m: 'Para 24 pessoas', p: [0, 1.6, -10] },
-  { t: 'Quadra de beach tennis', d: 'Areia tratada e iluminação para jogar à noite.', m: 'Medida oficial', p: [0, 1.6, -28] },
+  { img: 'lazer-piscina', t: 'Piscina com raia de 16 m', d: 'Deck de madeira, prainha e piscina infantil aquecida.', m: 'Deck de 420 m²', p: [0, 1.4, 23.5] },
+  { img: 'lazer-salao', t: 'Salão de festas', d: 'Cozinha de apoio e portas que abrem por inteiro para o jardim.', m: '120 m² · até 80 pessoas', p: [-32, 4.6, 31] },
+  { img: 'lazer-academia', t: 'Academia e spa', d: 'Musculação, sala de pilates, sauna seca e vestiários.', m: '140 m²', p: [32, 4.6, 31] },
+  { img: 'lazer-playground', t: 'Playground', d: 'Piso emborrachado, brinquedos de madeira e sombra das árvores.', m: '70 m²', p: [-16, 2.6, 40] },
+  { img: 'lazer-pet', t: 'Pet place', d: 'Área cercada com obstáculos, bebedouro e ducha.', m: '63 m²', p: [17, 1.4, 40] },
+  { img: 'lazer-fogo', t: 'Praça do fogo', d: 'Lareira externa entre as torres, com bancos para as noites frias.', m: 'Para 24 pessoas', p: [0, 1.6, -10] },
+  { img: 'lazer-beach', t: 'Quadra de beach tennis', d: 'Areia tratada e iluminação para jogar à noite.', m: 'Medida oficial', p: [0, 1.6, -28] },
 ];
 
 function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
@@ -825,6 +834,7 @@ function renderFicha(u) {
     <p class="f-tw">${u.towerName} · final 0${u.final}</p>
     <div class="f-head"><h2>Apto ${u.num}</h2><span class="chip" style="--c:${STC[u.status]}"><i></i>${STATUS[u.status]}</span></div>
     <p class="f-typ">${t.name}<small>${t.desc}</small></p>
+    ${galHTML(photoList(u.typ), t.name)}
     <div class="plan"><span class="plan-n" aria-label="Norte ${northDown ? 'para baixo' : 'para cima'}"><svg viewBox="0 0 20 20" style="transform:rotate(${northDown ? 180 : 0}deg)"><path d="M10 2l4 10h-8z" fill="#c7774f"/><path d="M10 18l-4-6h8z" fill="#9aa3b5"/></svg><b>N</b></span>${planSVG(u)}</div>
     <dl class="stats">
       <div><dt>Área privativa</dt><dd>${t.area} <small>m²</small></dd></div>
@@ -845,6 +855,7 @@ function renderFicha(u) {
     </div>
     <p class="f-note">Dados de demonstração. Áreas, status e plantas são fictícios.</p>`;
   fichaBody.scrollTop = 0;
+  initGal(fichaBody.querySelector('.gal'), photoList(u.typ));
 }
 fichaBody.addEventListener('click', e => {
   const s = e.target.closest('[data-sunh]');
@@ -859,6 +870,104 @@ fichaBody.addEventListener('click', e => {
   }
   const g = e.target.closest('[data-go]');
   if (g && g.dataset.go !== '') select(UNITS[+g.dataset.go]);
+});
+
+/* ---------- galeria e lightbox ---------- */
+function galHTML(list, name) {
+  return `<div class="gal" role="region" aria-roledescription="carrossel" aria-label="Fotos: ${name}">
+    <div class="gal-track" tabindex="0">${list.map((p, i) => `<figure class="gal-slide"><button class="gal-open" type="button" data-i="${i}" aria-label="Ampliar a foto ${i + 1} de ${list.length}: ${p.cap}"><img src="img/${p.f}-p.webp" srcset="img/${p.f}-p.webp 480w, img/${p.f}.webp 1600w" sizes="(max-width: 899px) 92vw, 360px" alt="${p.cap}" width="480" height="320" ${i ? 'loading="lazy"' : ''} decoding="async"></button></figure>`).join('')}</div>
+    <button class="gal-nav prev" type="button" aria-label="Foto anterior"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <button class="gal-nav next" type="button" aria-label="Próxima foto"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <div class="gal-foot"><span class="gal-cap">${list[0].cap}</span><span class="gal-dots">${list.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</span></div>
+  </div>`;
+}
+function initGal(g, list) {
+  if (!g) return;
+  const tr = g.querySelector('.gal-track'), cap = g.querySelector('.gal-cap'), dots = [...g.querySelectorAll('.gal-dots i')];
+  const prev = g.querySelector('.prev'), next = g.querySelector('.next');
+  let idx = 0, drag = null, moved = false;
+  const go = i => { i = Math.max(0, Math.min(list.length - 1, i)); tr.scrollTo({ left: i * tr.clientWidth, behavior: RM ? 'auto' : 'smooth' }); };
+  const sync = () => {
+    const i = Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
+    if (i === idx && cap.textContent) { prev.disabled = i === 0; next.disabled = i === list.length - 1; return; }
+    idx = i; cap.textContent = list[i].cap;
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    prev.disabled = i === 0; next.disabled = i === list.length - 1;
+  };
+  sync();
+  tr.addEventListener('scroll', sync, { passive: true });
+  prev.addEventListener('click', () => go(idx - 1));
+  next.addEventListener('click', () => go(idx + 1));
+  tr.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); } });
+  tr.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = { x: e.clientX, l: tr.scrollLeft, id: e.pointerId }; moved = false;
+  });
+  tr.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!moved && Math.abs(dx) > 5) { moved = true; tr.classList.add('dragging'); tr.setPointerCapture(drag.id); }
+    if (moved) tr.scrollLeft = drag.l - dx;
+  });
+  tr.addEventListener('pointerup', e => {
+    if (!drag) return;
+    if (!moved) { drag = null; return; }
+    const dx = e.clientX - drag.x; drag = null;
+    tr.classList.remove('dragging');
+    const base = Math.round((tr.scrollLeft + dx) / tr.clientWidth);
+    go(Math.abs(dx) > 40 ? base + (dx < 0 ? 1 : -1) : Math.round(tr.scrollLeft / tr.clientWidth));
+  });
+  tr.addEventListener('click', e => {
+    const b = e.target.closest('.gal-open'); if (!b) return;
+    if (moved) { moved = false; e.preventDefault(); return; }
+    openLb(list, +b.dataset.i, b);
+  });
+}
+const lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap'), lbN = $('#lbN');
+let lbList = [], lbI = 0, lbFrom = null;
+function lbShow(i, dir = 0) {
+  lbI = (i + lbList.length) % lbList.length;
+  const p = lbList[lbI];
+  lbCap.textContent = p.cap;
+  lbN.textContent = lbList.length > 1 ? `${lbI + 1} / ${lbList.length}` : '';
+  $$('.lb-nav', lb).forEach(b => (b.hidden = lbList.length < 2));
+  const src = `img/${p.f}.webp`;
+  if (lbImg.getAttribute('src') === src) return;
+  gsap.killTweensOf(lbImg);
+  gsap.set(lbImg, { autoAlpha: 0, x: RM ? 0 : dir * 24 });
+  lbImg.onload = () => gsap.to(lbImg, { autoAlpha: 1, x: 0, duration: D(0.45), ease: 'power3.out' });
+  lbImg.alt = p.cap;
+  lbImg.src = src;
+  if (lbImg.complete && lbImg.naturalWidth) lbImg.onload();
+}
+function openLb(list, i, from) {
+  lbList = list; lbFrom = from || document.activeElement;
+  lbImg.removeAttribute('src');
+  lb.hidden = false;
+  gsap.fromTo(lb, { autoAlpha: 0 }, { autoAlpha: 1, duration: D(0.35), ease: 'power2.out' });
+  if (!RM) gsap.fromTo('.lb-fig', { scale: 0.96 }, { scale: 1, duration: 0.6, ease: 'expo.out' });
+  lbShow(i);
+  setTimeout(() => $('.lb-x', lb).focus({ preventScroll: true }), 30);
+}
+function closeLb() {
+  gsap.to(lb, { autoAlpha: 0, duration: D(0.25), ease: 'power2.in', onComplete: () => { lb.hidden = true; lbFrom && lbFrom.focus && lbFrom.focus({ preventScroll: true }); } });
+}
+$('.lb-x', lb).addEventListener('click', closeLb);
+$('.lb-nav.prev', lb).addEventListener('click', () => lbShow(lbI - 1, -1));
+$('.lb-nav.next', lb).addEventListener('click', () => lbShow(lbI + 1, 1));
+lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-stage')) closeLb(); });
+lb.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') lbShow(lbI - 1, -1);
+  if (e.key === 'ArrowRight') lbShow(lbI + 1, 1);
+  if (e.key === 'Tab') { const f = $$('button:not([hidden])', lb); const a = f.indexOf(document.activeElement); if (e.shiftKey && a <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+});
+let lbT = null;
+lb.addEventListener('touchstart', e => { lbT = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+lb.addEventListener('touchend', e => {
+  if (!lbT) return;
+  const t = e.changedTouches[0], dx = t.clientX - lbT.x, dy = t.clientY - lbT.y; lbT = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) && lbList.length > 1) lbShow(lbI + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+  else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) closeLb();
 });
 
 /* ---------- plantas em SVG ---------- */
@@ -1033,8 +1142,9 @@ function openSpot(i) {
   spotIdx = i;
   const s = SPOTS[i];
   spotEls.forEach((b, k) => b.classList.toggle('on', k === i));
-  spotCard.innerHTML = `<button class="sheet-x" type="button" aria-label="Fechar"><svg><use href="#close"/></svg></button><span class="n">${i + 1}</span><h3>${s.t}</h3><p>${s.d}</p><p class="m">${s.m}</p><div class="spot-nav"><button class="p" type="button"><svg aria-hidden="true"><use href="#arrow"/></svg>Anterior</button><button class="nx" type="button">Próximo<svg aria-hidden="true"><use href="#arrow"/></svg></button></div>`;
+  spotCard.innerHTML = `<button class="sheet-x" type="button" aria-label="Fechar"><svg><use href="#close"/></svg></button><button class="spot-img" type="button" aria-label="Ampliar a foto: ${s.t}"><img src="img/${s.img}-p.webp" srcset="img/${s.img}-p.webp 480w, img/${s.img}.webp 1600w" sizes="290px" alt="${s.t}" width="480" height="320"></button><span class="n">${i + 1}</span><h3>${s.t}</h3><p>${s.d}</p><p class="m">${s.m}</p><div class="spot-nav"><button class="p" type="button"><svg aria-hidden="true"><use href="#arrow"/></svg>Anterior</button><button class="nx" type="button">Próximo<svg aria-hidden="true"><use href="#arrow"/></svg></button></div>`;
   spotCard.querySelector('.sheet-x').onclick = hideSpotCard;
+  spotCard.querySelector('.spot-img').onclick = () => openLb([{ f: s.img, cap: s.t }], 0);
   spotCard.querySelector('.p').onclick = () => openSpot((i + SPOTS.length - 1) % SPOTS.length);
   spotCard.querySelector('.nx').onclick = () => openSpot((i + 1) % SPOTS.length);
   if (!isMobile()) { spotCard.style.left = ($('#panel').getBoundingClientRect().right + 16) + 'px'; spotCard.style.top = '96px'; }
@@ -1087,6 +1197,7 @@ $('#helpBtn').addEventListener('click', onbOpen);
 /* ---------- teclado e redimensionamento ---------- */
 addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
+  if (!lb.hidden) return closeLb();
   if (!onb.hidden) return onbClose();
   if (popOpen) return closeSheet(popOpen);
   if (!spotCard.hidden) return hideSpotCard();
