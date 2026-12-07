@@ -59,6 +59,7 @@ svg{display:block}
 .wa-btn svg{width:19px;height:19px}
 .wa-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
 .wa-btn.wide{width:100%}
+.wa-s{display:none}
 
 /* generic sheet / panel */
 .sheet{position:fixed;z-index:30;background:var(--glass);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 30px 80px -30px rgba(5,8,14,.55)}
@@ -342,11 +343,13 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
   .brand-i{display:none}
   .fav-pill{height:44px;padding:0 12px;gap:7px}
   .fav-lbl{display:none}
-  .top-wa{width:44px;height:44px;padding:0;gap:0;font-size:0;border-radius:14px}
-  .top-wa svg{width:21px;height:21px}
+  .top-wa{height:44px;padding:0 14px;gap:7px}
+  .top-wa .wa-l{display:none}
+  .top-wa .wa-s{display:inline}
+  .fav-pill{position:fixed;right:12px;top:calc(68px + env(safe-area-inset-top,0px));z-index:20}
   .only-m{display:flex}
   .only-d{display:none}
-  .tools{right:12px;bottom:auto;top:calc(72px + env(safe-area-inset-top,0px));flex-direction:column;padding:4px;border-radius:14px;gap:2px}
+  .tools{right:12px;bottom:auto;top:calc(122px + env(safe-area-inset-top,0px));flex-direction:column;padding:4px;border-radius:14px;gap:2px}
   .tool{width:40px;height:40px}
   .dock{left:8px;right:8px;bottom:calc(8px + var(--safe-b));transform:none;flex-direction:column;gap:0;padding:6px;border-radius:20px}
   .bar{order:2;justify-content:space-between;gap:2px}
