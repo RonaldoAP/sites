@@ -151,7 +151,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 .tool svg{width:20px;height:20px}
 .compass{position:relative}
 .compass svg{width:28px;height:28px;overflow:visible}
-#needle{transform-origin:12px 12px}
+
 
 /* ficha */
 .ficha{right:20px;top:96px;bottom:96px;width:404px;display:flex;flex-direction:column;visibility:hidden}
