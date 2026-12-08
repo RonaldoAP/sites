@@ -10,7 +10,8 @@
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap"></noscript>
-<link rel="preload" as="image" href="img/hero-orla.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-torres.webp" media="(orientation:landscape)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-torres-vertical.webp" media="(orientation:portrait)" fetchpriority="high">
 <style>
 :root{--ink:#131a1c;--ink2:#1a2a2b;--sand:#efe9df;--sand2:#e5ddd0;--stone:#c9bdab;--cop:#c98a5e;--cop2:#a8683f;--txt:#14191b;--mut:#5d625f;--lnm:rgba(239,233,223,.68);--pad:clamp(20px,4.6vw,84px);--eo:cubic-bezier(.16,1,.3,1);--ez:cubic-bezier(.76,0,.2,1)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -63,7 +64,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--ink);color:var(--sand)}
-.hero-m{position:absolute;inset:0}
+.hero-m{position:absolute;inset:0}.hero-m picture{display:contents}
+@media (orientation:portrait){.hero-m{top:-13%;bottom:13%;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}.hero-m img{object-position:70% 50%}}
 .hero-m img{transform:scale(1.001);transition:transform 2.8s var(--eo)}
 .js .hero-m img{transform:scale(1.18)}
 .ready .hero-m img{transform:scale(1.001)}
@@ -285,7 +287,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <main>
 <section class="hero" id="topo" data-hd="dk">
- <figure class="hero-m"><img src="img/hero-orla.webp" alt="Prédio residencial de varandas de madeira na orla, ao entardecer, com o Pão de Açúcar ao fundo" fetchpriority="high"></figure>
+ <figure class="hero-m"><picture><source media="(orientation:portrait)" srcset="img/hero-torres-vertical.webp"><img src="img/hero-torres.webp" alt="As duas torres do Heliora na orla, ao entardecer, com o Pão de Açúcar ao fundo" fetchpriority="high"></picture></figure>
  <div class="hero-sh"></div>
  <div class="hero-c">
   <h1 class="d"><span class="ln"><span>Morar onde</span></span><span class="ln"><span>o Rio encontra</span></span><span class="ln"><span>o mar.</span></span></h1>
@@ -439,7 +441,7 @@ function ready(){if(rm){ld.remove();h.classList.add('ready');return}ld.classList
 var nIn=rm?1:0,fired=0;function go(){if(++nIn===2&&!fired){fired=1;setTimeout(ready,280)}}
 var wdg=ld.querySelector('.wd');if(!rm&&wdg)wdg.addEventListener('animationend',go,{once:true});
 setTimeout(function(){if(!fired){fired=1;ready()}},6500);
-var hi=new Image();hi.onload=hi.onerror=go;hi.src='img/hero-orla.webp';
+var hi=new Image();hi.onload=hi.onerror=go;hi.src=matchMedia('(orientation:portrait)').matches?'img/hero-torres-vertical.webp':'img/hero-torres.webp';
 if(rm){h.classList.add('no-gs');return}
 function load(src,cb){var s=d.createElement('script');s.src=src;s.async=true;s.onload=function(){cb()};s.onerror=function(){cb(true)};d.head.appendChild(s)}
 load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js',function(e){
