@@ -137,7 +137,8 @@ p{margin:0;text-wrap:pretty}
 /* ---------- topo: o logo de fotos ---------- */
 .hero{position:relative;background:var(--paper)}
 .stage{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden}
-.mark{--mw:min(78vw,calc(min(54svh,100svh - 390px)*600/310));position:absolute;left:calc((100% - var(--mw))/2);top:max(100px,13svh);width:var(--mw);height:calc(var(--mw)*310/600)}
+.stage{--mw:min(78vw,calc(min(54svh,100svh - 390px)*600/310))}
+.mark{position:absolute;left:calc((100% - var(--mw))/2);top:max(100px,13svh);width:var(--mw);height:calc(var(--mw)*310/600)}
 .pc{position:absolute;margin:0;overflow:hidden;background:var(--paper-2)}
 .pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #pO{left:0;top:0;width:18.33%;height:100%;border-radius:999px}
@@ -157,6 +158,7 @@ p{margin:0;text-wrap:pretty}
 .hero__cap{position:absolute;z-index:6;right:var(--gut);top:110px;font-size:14px;font-weight:600;color:#fff;opacity:0;text-shadow:0 1px 12px rgba(0,0,0,.6)}
 .hero.is-photo .hero__txt{color:#fff}
 .hero.is-photo h1,.hero.is-photo .hero__lead{text-shadow:0 2px 24px rgba(0,0,0,.5)}
+@media (min-width:861px){.hero__txt .wrap{max-width:none;gap:clamp(40px,4vw,72px);--al:max(var(--gut),(100% - var(--mw))/2);padding-left:var(--al);padding-right:var(--al)}.hero__txt .wrap>div{justify-self:end}.hero h1{font-size:min(var(--h1),calc(var(--mw)*.051))}.hero__cta{flex-wrap:nowrap}}
 
 /* ---------- seções ---------- */
 .sec{padding:clamp(96px,12vw,176px) 0}
