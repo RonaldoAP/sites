@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ARPO · Incorporadora de alto padrão no Rio de Janeiro</title>
+<meta name="description" content="ARPO constrói poucos endereços, sempre perto do mar e da montanha. Conheça o Heliora, em Copacabana, e faça o tour 3D.">
+<meta name="theme-color" content="#0f1a1e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23131a1c%22/%3E%3Cg transform=%22translate%2816.8 13.3%29 scale%280.36%29%22%3E%3Cpath d=%22M0 30.1Q2.64 15.84 16.25 7.37Q27.68 0.26 42.27 0.01Q57.54 -0.25 68.75 7.25Q82.24 16.26 84.25 32.73L84.25 32.74Q84.67 36.12 84.32 39.19L84.32 102.01L63.32 102.01L63.32 99.55Q51.94 103.76 38.39 103.76Q24.38 103.76 14.62 99.21Q0.05 92.43 0.32 78.87Q0.39 63.09 16.13 54.46Q23.49 50.43 41.09 45.95Q55.78 42.2 60.28 39.64Q62.85 38.17 63.32 36.46L63.32 34.71Q62.34 28.22 57.08 24.71Q51.33 20.86 42.63 21.01Q33.85 21.15 27.34 25.2Q21.6 28.77 20.65 33.92L0 30.1ZM63.32 61.17Q56.66 63.65 46.28 66.3Q31.25 70.12 26.22 72.88Q21.44 75.5 21.33 78.84Q21.95 79.46 23.48 80.18Q29.03 82.76 38.39 82.76Q48.19 82.76 56.05 79.85Q61.09 77.98 63.32 75.72L63.32 61.17ZM21.27 79.28L21.32 79.28Q21.32 79.13 21.3 79.01L21.27 79.01Q21.27 79.04 21.27 79.08Q21.27 79.11 21.27 79.14Q21.27 79.18 21.27 79.21Q21.27 79.25 21.27 79.28Z%22 fill=%22%23efe9df%22 transform=%22translate%280 0%29%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap"></noscript>
+<link rel="preload" as="image" href="img/hero-orla.webp" fetchpriority="high">
+<style>
+:root{--ink:#131a1c;--ink2:#1a2a2b;--sand:#efe9df;--sand2:#e5ddd0;--stone:#c9bdab;--cop:#c98a5e;--cop2:#a8683f;--txt:#14191b;--mut:#5d625f;--lnm:rgba(239,233,223,.68);--pad:clamp(20px,4.6vw,84px);--eo:cubic-bezier(.16,1,.3,1);--ez:cubic-bezier(.76,0,.2,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);-webkit-text-size-adjust:100%}
+body{font-family:'General Sans',system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.6;color:var(--txt);background:var(--sand);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.d{font-family:'General Sans',system-ui,sans-serif;font-weight:500;letter-spacing:-.025em;line-height:1.02}
+.h2{font-size:clamp(2.4rem,5.6vw,6rem)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wa{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:99px;background:#25D366;color:#0b2414;font-weight:600;font-size:15px;white-space:nowrap;transition:transform .5s var(--eo),box-shadow .5s}
+.wa svg{width:19px;height:19px;flex:none}
+.wa:hover{transform:translateY(-2px);box-shadow:0 12px 30px -12px rgba(37,211,102,.7)}
+.lk{display:inline-flex;align-items:center;gap:12px;font-weight:500;font-size:15px}
+.lk i{display:block;width:34px;height:1px;background:currentColor;transition:width .6s var(--eo)}
+.lk:hover i{width:56px}
+
+/* loader */
+.ld{position:fixed;inset:0;z-index:200;background:var(--ink);color:var(--sand);display:grid;place-items:center}
+.ld-in{display:flex;flex-direction:column;align-items:center;gap:22px}
+.ld svg{width:min(380px,66vw);height:auto;overflow:visible}
+.ld .ar{stroke-dasharray:1;stroke-dashoffset:1;animation:drw .95s cubic-bezier(.65,0,.35,1) .15s forwards}
+.ld .ar2{stroke-dasharray:1;stroke-dashoffset:1;animation:drw .4s cubic-bezier(.65,0,.35,1) 1.05s forwards}
+.ld .ls{transform:translateX(176.8px);animation:lsl .7s cubic-bezier(.76,0,.24,1) 1.45s forwards}
+.ld .wr{transform:scaleX(0);transform-box:fill-box;transform-origin:0 50%;animation:lsl .75s cubic-bezier(.22,1,.36,1) 2.05s forwards}
+.ld .wd{transform:translateX(-26px);animation:lsl .75s cubic-bezier(.22,1,.36,1) 2.05s forwards}
+@keyframes pop{to{opacity:1;transform:scale(1)}}@keyframes lsl{to{transform:none}}
+@keyframes drw{to{stroke-dashoffset:0}}@keyframes fin{to{opacity:1}}
+.ld.out{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s var(--ez)}
+
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);color:var(--sand);pointer-events:none;transition:color .5s}
+.hd>*{pointer-events:auto}
+.hd.lt{color:var(--txt)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{height:38px;width:auto;display:block;margin-bottom:-11px}
+.logo b{font-family:'General Sans',system-ui,sans-serif;font-weight:500;letter-spacing:.38em;font-size:15px}
+.hd-r{display:flex;align-items:center;gap:14px}
+.wa-hd{height:44px;padding:0 18px;font-size:14px}
+/* menu flutuante */
+.nav{position:fixed;left:50%;bottom:22px;z-index:61;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:6px;border-radius:99px;background:rgba(15,26,30,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--sand);box-shadow:0 18px 40px -18px rgba(0,0,0,.5);border:1px solid rgba(239,233,223,.12)}
+.nav a{position:relative;padding:10px 16px;border-radius:99px;font-size:14px;font-weight:500;color:var(--lnm);transition:color .3s,background .4s}
+.nav a:hover,.nav a.on{color:var(--sand)}
+.nav a.on{background:rgba(239,233,223,.12)}
+.nav .nav-tour{color:var(--ink);background:var(--sand)}
+.nav .nav-tour:hover{color:var(--ink);background:#fff}
+.js .nav{opacity:0;transform:translate(-50%,24px)}
+.ready .nav{opacity:1;transform:translate(-50%,0);transition:opacity .8s 1.2s,transform 1s var(--eo) 1.2s}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--ink);color:var(--sand)}
+.hero-m{position:absolute;inset:0}
+.hero-m img{transform:scale(1.001);transition:transform 2.8s var(--eo)}
+.js .hero-m img{transform:scale(1.18)}
+.ready .hero-m img{transform:scale(1.001)}
+.hero-sh{position:absolute;inset:0;background:linear-gradient(to top,rgba(9,16,19,.88) 0%,rgba(9,16,19,.55) 32%,rgba(9,16,19,.08) 62%,rgba(9,16,19,.45) 100%)}
+.hero-c{position:absolute;left:0;right:0;bottom:0;padding:0 var(--pad) clamp(96px,14vh,140px);display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:end}
+.hero h1{grid-column:1/9;font-size:clamp(3rem,7.4vw,8.6rem);text-wrap:balance}
+.hero-b{grid-column:9/13;display:flex;flex-direction:column;gap:22px;padding-bottom:.5em}
+.hero-b p{max-width:34ch;font-size:17px;color:rgba(239,233,223,.9)}
+.hero-cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.ln{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.12em}
+.ln>span{display:block}
+.js .hero .ln>span{transform:translateY(122%)}
+.ready .hero .ln>span{transform:none;transition:transform 1.4s var(--eo)}
+.ready .hero .ln:nth-child(2)>span{transition-delay:.08s}
+.ready .hero .ln:nth-child(3)>span{transition-delay:.16s}
+.js .hero-b{opacity:0;transform:translateY(18px)}
+.ready .hero-b{opacity:1;transform:none;transition:opacity 1s .5s,transform 1.4s var(--eo) .5s}
+
+/* construtora */
+.sec{position:relative;padding:clamp(96px,16vh,190px) var(--pad)}
+.mf{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.mf-t{grid-column:1/11;font-size:clamp(1.9rem,3.9vw,4.4rem);line-height:1.08}
+.mf-t .w{opacity:.16;transition:opacity .2s}
+.no-js .mf-t .w,.rm .mf-t .w{opacity:1}
+.mf-pics{grid-column:1/13;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:clamp(64px,10vh,120px);align-items:start}
+.mf-a{grid-column:1/8;aspect-ratio:3/2;overflow:hidden}
+.mf-b{grid-column:9/13;aspect-ratio:4/5;overflow:hidden;margin-top:22vh}
+.mf-a img,.mf-b img{transform:scale(1.14)}
+.pr{grid-column:1/13;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:clamp(64px,10vh,110px);border-top:1px solid rgba(20,25,27,.16)}
+.pr div{padding-top:26px}
+.pr b{display:block;font-family:'General Sans',system-ui,sans-serif;font-weight:500;font-size:clamp(1.4rem,2vw,2rem);letter-spacing:-.02em;margin-bottom:10px}
+.pr p{color:var(--mut);max-width:34ch}
+
+/* empreendimentos - cartões empilhados */
+.emp{background:var(--sand2);padding-bottom:clamp(60px,10vh,120px)}
+.emp-h{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:clamp(40px,7vh,80px)}
+.emp-h p{max-width:36ch;color:var(--mut)}
+.stk{position:relative}
+.cd{position:relative;height:min(78vh,760px);margin-bottom:5vh;border-radius:22px;overflow:hidden;color:var(--sand);background:var(--ink)}
+.cd:last-child{margin-bottom:0}
+.cd img{position:absolute;inset:0}
+.cd::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(9,16,19,.86),rgba(9,16,19,.35) 42%,rgba(9,16,19,.05) 70%)}
+.cd-c{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:clamp(24px,3.6vw,54px);display:flex;justify-content:space-between;align-items:end;gap:30px}
+.cd-c h3{font-size:clamp(2.6rem,6vw,6.4rem)}
+.cd-m{display:flex;flex-direction:column;gap:14px;align-items:flex-end;text-align:right}
+.cd-m p{max-width:32ch;color:rgba(239,233,223,.9)}
+.tag{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:99px;border:1px solid rgba(239,233,223,.35);font-size:13px;font-weight:500;backdrop-filter:blur(6px)}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--cop)}
+.cd-g{position:absolute;z-index:2;top:clamp(20px,3vw,40px);left:clamp(24px,3.6vw,54px);display:flex;gap:10px;flex-wrap:wrap}
+
+/* heliora */
+.he{background:var(--ink);color:var(--sand)}
+.he-top{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.he-top h2{grid-column:1/8;font-size:clamp(4rem,12vw,13rem);line-height:.86;letter-spacing:-.045em}
+.he-top p{grid-column:8/13;color:var(--lnm);max-width:40ch}
+.he-top p strong{color:var(--sand);font-weight:500}
+.he-sp{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(48px,8vh,90px);border-top:1px solid rgba(239,233,223,.16)}
+.he-sp div{padding:22px 20px 0 0}
+.he-sp b{display:block;font-family:'General Sans',system-ui,sans-serif;font-weight:500;font-size:clamp(1.6rem,2.6vw,2.6rem);letter-spacing:-.02em}
+.he-sp span{font-size:14px;color:var(--lnm)}
+.he-gal{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;margin-top:clamp(60px,10vh,120px)}
+.he-gal figure{overflow:hidden;position:relative}
+.he-gal figcaption{position:absolute;left:18px;bottom:16px;font-size:13px;color:var(--sand);text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.g1{grid-column:1/13;aspect-ratio:21/9}
+.g2{grid-column:1/6;aspect-ratio:4/5}
+.g3{grid-column:6/13;aspect-ratio:3/2;align-self:end}
+/* tour */
+.tour{margin-top:clamp(80px,13vh,160px)}
+.tour-h{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:34px}
+.tour-h h3{font-size:clamp(2.2rem,4.6vw,4.8rem)}
+.tour-h p{max-width:40ch;color:var(--lnm)}
+.tv{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0a1215;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.tv-p{position:absolute;inset:0;display:block;width:100%;height:100%;text-align:left}
+.tv-p img{transition:transform 1.6s var(--eo),filter .8s}
+.tv-p:hover img{transform:scale(1.03)}
+.tv-p::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 55%,rgba(9,16,19,.15),rgba(9,16,19,.6))}
+.tv-b{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;height:64px;padding:0 28px 0 10px;border-radius:99px;background:var(--sand);color:var(--ink);font-weight:600;font-size:16px;transition:transform .6s var(--eo)}
+.tv-p:hover .tv-b{transform:translate(-50%,-50%) scale(1.05)}
+.tv-b i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--sand)}
+.tv-b svg{width:18px;height:18px}
+.tv-n{position:absolute;z-index:2;left:24px;bottom:20px;font-size:14px;color:var(--sand);text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.tv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tv-x{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:18px;font-size:14px;color:var(--lnm)}
+.tv-x a{color:var(--sand)}
+
+/* bairros */
+.br{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.br-l{grid-column:1/7}
+.br-l h2{margin-bottom:clamp(36px,6vh,64px)}
+.br-i{border-top:1px solid rgba(20,25,27,.16)}
+.br-i:last-child{border-bottom:1px solid rgba(20,25,27,.16)}
+.br-i button{display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:20px;padding:24px 0;text-align:left}
+.br-i b{font-family:'General Sans',system-ui,sans-serif;font-weight:500;font-size:clamp(1.8rem,3.4vw,3.4rem);letter-spacing:-.03em;line-height:1;transition:color .4s,transform .6s var(--eo)}
+.br-i span{font-size:14px;color:var(--mut)}
+.br-i p{max-width:44ch;color:var(--mut);padding:0 0 26px;display:none}
+.br-i.on b{color:var(--cop2);transform:translateX(10px)}
+.br-i.on p{display:block}
+.br-i .br-m{display:none}
+.br-r{grid-column:8/13;position:relative}
+.br-pic{position:sticky;top:14vh;aspect-ratio:4/5;overflow:hidden;border-radius:18px;background:var(--stone)}
+.br-pic img{position:absolute;inset:0;opacity:0;transform:scale(1.08);transition:opacity .8s,transform 1.6s var(--eo)}
+.br-pic img.on{opacity:1;transform:none}
+
+/* entregues */
+.en{background:var(--sand2)}
+.en-h{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:clamp(40px,7vh,80px)}
+.en-h p{max-width:36ch;color:var(--mut)}
+.en-g{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.en-g figure:nth-child(even){margin-top:12vh}
+.en-g .im{aspect-ratio:3/4;overflow:hidden;border-radius:14px}
+.en-g .im img{transition:transform 1.4s var(--eo)}
+.en-g figure:hover .im img{transform:scale(1.05)}
+.en-g figcaption{padding-top:16px}
+.en-g b{display:block;font-family:'General Sans',system-ui,sans-serif;font-weight:500;font-size:1.45rem;letter-spacing:-.02em}
+.en-g span{font-size:14px;color:var(--mut)}
+
+/* contato */
+.ct{background:var(--ink);color:var(--sand);display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center}
+.ct-pic{grid-column:1/6;aspect-ratio:3/4;overflow:hidden;border-radius:18px}
+.ct-c{grid-column:7/13}
+.ct-c h2{margin-bottom:24px}
+.ct-c>p{color:var(--lnm);max-width:40ch;margin-bottom:34px}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
+.fm label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--lnm)}
+.fm .full{grid-column:1/3}
+.fm input,.fm select{height:52px;padding:0 16px;border-radius:12px;border:1px solid rgba(239,233,223,.2);background:rgba(239,233,223,.06);color:var(--sand);font:inherit;font-size:16px;outline:none;transition:border-color .3s}
+.fm select option{color:#111}
+.fm input:focus,.fm select:focus{border-color:var(--cop)}
+.ct-a{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.ct-a .wa{height:56px;padding:0 26px;font-size:16px}
+.ft-wv{height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24' viewBox='0 0 120 24'%3E%3Cpath d='M0 12 C15 0 15 0 30 12 S45 24 60 12 S75 0 90 12 S105 24 120 12' fill='none' stroke='%23c98a5e' stroke-width='3'/%3E%3C/svg%3E") repeat-x left center/220px 24px;opacity:.45;margin:0 calc(-1*var(--pad)) 56px}
+.ft{background:var(--ink);color:var(--lnm);padding:0 var(--pad) 120px;font-size:14px}
+.ft-in{border-top:1px solid rgba(239,233,223,.14);padding-top:30px;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.ft .logo{color:var(--sand)}
+.ft a{color:var(--sand)}
+
+/* reveals */
+.js [data-rv]{clip-path:inset(0 0 100% 0)}
+.js .fd{opacity:0;transform:translateY(24px)}
+.no-gs [data-rv]{clip-path:none!important}.no-gs .fd{opacity:1!important;transform:none!important}
+
+@media (max-width:1100px){
+ .hero h1{grid-column:1/13}.hero-b{grid-column:1/9;margin-top:24px}
+ .en-g{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+ body{font-size:16px}
+ .hd{padding:16px 18px}
+ .logo svg{height:34px}
+ .nav{bottom:14px;max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none}
+ .nav::-webkit-scrollbar{display:none}
+ .nav a{padding:9px 12px;font-size:13px;white-space:nowrap}
+ .nav .nav-hide{display:none}
+ .hero{min-height:560px}
+ .hero-c{display:block;padding:0 20px 104px}
+ .hero h1{font-size:clamp(2.9rem,13.5vw,4.2rem)}
+ .hero-b{margin-top:22px;gap:18px}
+ .hero-sh{background:linear-gradient(to top,rgba(9,16,19,.92) 0%,rgba(9,16,19,.66) 45%,rgba(9,16,19,.2) 72%,rgba(9,16,19,.5) 100%)}
+ .sec{padding:84px 20px}
+ .mf-t{grid-column:1/13}
+ .mf-a{grid-column:1/13}.mf-b{grid-column:4/13;margin-top:0}
+ .pr{grid-template-columns:1fr;gap:0}.pr div{padding:22px 0;border-bottom:1px solid rgba(20,25,27,.12)}
+ .emp-h,.en-h,.tour-h{flex-direction:column;align-items:flex-start;gap:16px}
+ .cd{height:72svh;border-radius:16px}
+ .cd-c{flex-direction:column;align-items:flex-start;gap:16px;padding:22px}
+ .cd-m{align-items:flex-start;text-align:left}
+ .cd-g{left:22px;top:20px}
+ .he-top h2,.he-top p{grid-column:1/13}
+ .he-sp{grid-template-columns:repeat(2,1fr)}.he-sp div{padding-bottom:18px}
+ .he-gal{gap:12px}.g1{aspect-ratio:4/3}.g2{grid-column:1/13}.g3{grid-column:1/13}
+ .tv{aspect-ratio:auto;height:78svh;border-radius:16px}
+ .tv-b{height:56px;font-size:15px;white-space:nowrap}
+ .tv-x{flex-direction:column;align-items:flex-start;gap:8px}
+ .br-l,.br-r{grid-column:1/13}.br-r{display:none}
+ .br-i .br-m{display:none;aspect-ratio:4/3;border-radius:14px;overflow:hidden;margin-bottom:18px}
+ .br-i.on .br-m{display:block}
+ .en-g{gap:12px}.en-g figure:nth-child(even){margin-top:8vh}
+ .ct-pic{grid-column:1/13;aspect-ratio:4/3}.ct-c{grid-column:1/13}
+ .fm{grid-template-columns:1fr}.fm .full{grid-column:1}
+ .ft{padding-bottom:100px}
+}
+@media (prefers-reduced-motion:reduce){
+ .js .hero-m img,.js .hero .ln>span{transform:none}.js .hero-b{opacity:1;transform:none}
+ .js [data-rv]{clip-path:none}.js .fd{opacity:1;transform:none}
+ .js .nav{opacity:1;transform:translateX(-50%)}
+ .ld{display:none}
+}
+.h2{text-wrap:balance}
+@media (min-width:901px){.h2.ct-t{font-size:clamp(2.4rem,4.7vw,5rem)}}
+/* topo solido ao rolar, igual ao menu de baixo */
+.hd{transition:color .5s,background-color .4s,padding .4s var(--eo),border-color .4s;border-bottom:1px solid transparent}
+.hd.sc,.hd.sc.lt{color:var(--sand);background:rgba(15,26,30,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:rgba(239,233,223,.1);padding-top:12px;padding-bottom:12px;pointer-events:auto}
+.fm select{-webkit-appearance:none;-moz-appearance:none;appearance:none;width:100%;padding-right:48px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none' stroke='%23EFE9DF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="lg" viewBox="0 0 438.02 152.01"><path d="M16.25 7.37Q2.64 15.84 0 30.1L20.65 33.92Q21.6 28.77 27.34 25.2Q33.85 21.15 42.63 21.01Q51.33 20.86 57.08 24.71Q62.34 28.22 63.32 34.71L63.32 36.46Q62.85 38.17 60.28 39.64Q55.78 42.2 41.09 45.95Q23.49 50.43 16.13 54.46Q0.39 63.09 0.32 78.87Q0.05 92.43 14.62 99.21Q24.38 103.76 38.39 103.76Q51.94 103.76 63.32 99.55L63.32 102.01L84.32 102.01L84.32 39.19Q84.67 36.12 84.25 32.74L84.25 32.73Q82.24 16.26 68.75 7.25Q57.54 -0.25 42.27 0.01Q27.68 0.26 16.25 7.37ZM260.52 0.01Q282.82 0.01 298.66 15.05Q314.72 30.31 314.72 52.01Q314.72 73.71 298.66 88.97Q282.82 104.01 260.52 104.01Q241.6 104.01 227.32 93.17L227.32 152.01L206.32 152.01L206.32 2.01L227.32 2.01L227.32 10.85Q241.6 0.01 260.52 0.01ZM386.12 0.01Q407.63 0.01 422.83 15.25Q438.02 30.47 438.02 52.01Q438.02 73.54 422.83 88.77Q407.63 104.01 386.12 104.01Q364.62 104.01 349.42 88.77Q334.22 73.54 334.22 52.01Q334.22 30.47 349.42 15.25Q364.62 0.01 386.12 0.01ZM135.32 2.01L135.32 7.79Q143.73 2.01 154.32 2.01Q162.31 2.01 169.13 5.69Q172.82 7.69 178.18 12.3Q184.22 17.51 188.32 17.51L188.32 38.51Q180.33 38.51 173.52 34.82Q169.83 32.83 164.47 28.21Q158.43 23.01 154.32 23.01Q147.72 23.01 142.67 29.62Q135.32 39.26 135.32 58.01L135.32 102.01L114.32 102.01L114.32 2.01L135.32 2.01ZM227.32 52.01Q227.32 64.69 236.85 73.74Q246.61 83.01 260.52 83.01Q274.43 83.01 284.19 73.74Q293.72 64.69 293.72 52.01Q293.72 39.33 284.19 30.28Q274.43 21.01 260.52 21.01Q246.61 21.01 236.85 30.28Q227.32 39.33 227.32 52.01ZM386.12 21.01Q373.33 21.01 364.28 30.08Q355.22 39.16 355.22 52.01Q355.22 64.86 364.28 73.94Q373.33 83.01 386.12 83.01Q398.92 83.01 407.97 73.94Q417.02 64.86 417.02 52.01Q417.02 39.16 407.97 30.08Q398.92 21.01 386.12 21.01ZM46.28 66.3Q56.66 63.65 63.32 61.17L63.32 75.72Q61.09 77.98 56.05 79.85Q48.19 82.76 38.39 82.76Q29.03 82.76 23.48 80.18Q21.95 79.46 21.33 78.84Q21.44 75.5 26.22 72.88Q31.25 70.12 46.28 66.3ZM21.27 79.01L21.3 79.01Q21.32 79.13 21.32 79.28L21.27 79.28Q21.27 79.25 21.27 79.21Q21.27 79.18 21.27 79.14Q21.27 79.11 21.27 79.08Q21.27 79.04 21.27 79.01Z" fill="currentColor"/></symbol>
+ <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9s-.5-.2-.7.2c-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.4zM20.5 3.5A11.9 11.9 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.6c1.8.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12 0-3.2-1.3-6.3-3.5-8.3zM12 22c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2c2.7 0 5.2 1 7.1 2.9A9.9 9.9 0 0 1 22 12c0 5.5-4.5 10-10 10z"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5 4 7v10l8 4.5 8-4.5V7zm0 2.3 5.6 3.2L12 11.2 6.4 8zM6 9.7l5 2.8v6.2l-5-2.8zm7 9V12.5l5-2.8v6.2z"/></symbol>
+</svg>
+
+<div class="ld" id="ld" aria-hidden="true"><div class="ld-in"><svg viewBox="0 0 438.02 152.01"><defs><clipPath id="ldc"><rect class="wr" x="108.3" y="-10" width="339.7" height="172.01"/></clipPath></defs><g class="ls"><g transform="translate(-0.176 2.007)" fill="none" stroke="currentColor" stroke-width="21" stroke-linecap="butt" stroke-linejoin="round"><path class="ar" pathLength="1" d="M10.5 30 C15.5 3 70 -1 74 32 C77.5 60 11 48 11 77 C10.5 96 64 96 74 77"/><path class="ar2" pathLength="1" d="M74 32 V100"/></g></g><g clip-path="url(#ldc)"><g class="wd"><path d="M260.52 0.01Q282.82 0.01 298.66 15.05Q314.72 30.31 314.72 52.01Q314.72 73.71 298.66 88.97Q282.82 104.01 260.52 104.01Q241.6 104.01 227.32 93.17L227.32 152.01L206.32 152.01L206.32 2.01L227.32 2.01L227.32 10.85Q241.6 0.01 260.52 0.01ZM386.12 0.01Q407.63 0.01 422.83 15.25Q438.02 30.47 438.02 52.01Q438.02 73.54 422.83 88.77Q407.63 104.01 386.12 104.01Q364.62 104.01 349.42 88.77Q334.22 73.54 334.22 52.01Q334.22 30.47 349.42 15.25Q364.62 0.01 386.12 0.01ZM135.32 7.79L135.32 2.01L114.32 2.01L114.32 102.01L135.32 102.01L135.32 58.01Q135.32 39.26 142.67 29.62Q147.72 23.01 154.32 23.01Q158.43 23.01 164.47 28.21Q169.83 32.83 173.52 34.82Q180.33 38.51 188.32 38.51L188.32 17.51Q184.22 17.51 178.18 12.3Q172.82 7.69 169.13 5.69Q162.31 2.01 154.32 2.01Q143.73 2.01 135.32 7.79ZM227.32 52.01Q227.32 64.69 236.85 73.74Q246.61 83.01 260.52 83.01Q274.43 83.01 284.19 73.74Q293.72 64.69 293.72 52.01Q293.72 39.33 284.19 30.28Q274.43 21.01 260.52 21.01Q246.61 21.01 236.85 30.28Q227.32 39.33 227.32 52.01ZM386.12 21.01Q373.33 21.01 364.28 30.08Q355.22 39.16 355.22 52.01Q355.22 64.86 364.28 73.94Q373.33 83.01 386.12 83.01Q398.92 83.01 407.97 73.94Q417.02 64.86 417.02 52.01Q417.02 39.16 407.97 30.08Q398.92 21.01 386.12 21.01Z" fill="currentColor"/></g></g></svg></div></div>
+
+<header class="hd" id="hd">
+ <a class="logo" href="#topo" aria-label="ARPO, início"><svg viewBox="0 0 438.02 152.01" aria-hidden="true"><use href="#lg"/></svg></a>
+ <div class="hd-r"><a class="wa wa-hd" href="https://wa.me/?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Heliora%2C%20da%20ARPO." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>Falar com a ARPO</span></a></div>
+</header>
+
+<nav class="nav" id="nav" aria-label="Seções">
+ <a href="#construtora" class="nav-hide">A ARPO</a>
+ <a href="#empreendimentos">Projetos</a>
+ <a href="#heliora">Heliora</a>
+ <a href="#tour" class="nav-tour">Tour 3D</a>
+ <a href="#bairros" class="nav-hide">Bairros</a>
+ <a href="#contato">Contato</a>
+</nav>
+
+<main>
+<section class="hero" id="topo" data-hd="dk">
+ <figure class="hero-m"><img src="img/hero-orla.webp" alt="Prédio residencial de varandas de madeira na orla, ao entardecer, com o Pão de Açúcar ao fundo" fetchpriority="high"></figure>
+ <div class="hero-sh"></div>
+ <div class="hero-c">
+  <h1 class="d"><span class="ln"><span>Morar onde</span></span><span class="ln"><span>o Rio encontra</span></span><span class="ln"><span>o mar.</span></span></h1>
+  <div class="hero-b">
+   <p>A ARPO faz poucos prédios, sempre entre a praia e a montanha. Projeto autoral, obra própria e acabamento pensado para durar.</p>
+   <div class="hero-cta"><a class="wa" href="https://wa.me/?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Heliora%2C%20da%20ARPO." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>Agendar visita</span></a><a class="lk" href="#heliora"><span>Conhecer o Heliora</span><i></i></a></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="construtora" data-hd="lt">
+ <div class="mf">
+  <p class="mf-t d" id="mfT">Não fazemos muitos prédios. Escolhemos o terreno como quem escolhe uma vista, desenhamos cada planta com o arquiteto e acompanhamos a obra até a última junta de pedra.</p>
+  <div class="mf-pics">
+   <figure class="mf-a" data-rv><img src="img/obra-concreto.webp" alt="Pilares de concreto aparente com marcas de fôrma, sob a luz da manhã" loading="lazy" data-par></figure>
+   <figure class="mf-b" data-rv><img src="img/detalhe-materiais.webp" alt="Amostras de travertino, freijó, latão escovado e linho sobre um desenho de planta" loading="lazy" data-par></figure>
+  </div>
+  <div class="pr">
+   <div class="fd"><b>Terreno</b><p>Só compramos onde a janela tem algo a mostrar: mar, lagoa ou mata.</p></div>
+   <div class="fd"><b>Projeto</b><p>Plantas abertas, pé-direito generoso e varandas que funcionam como sala.</p></div>
+   <div class="fd"><b>Obra</b><p>Equipe própria no canteiro e entrega com manual de cada material usado.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec emp" id="empreendimentos" data-hd="lt">
+ <div class="emp-h"><h2 class="h2 d fd">Endereços ARPO</h2><p class="fd">Um lançamento na orla e três projetos em andamento, cada um com a paisagem do seu bairro.</p></div>
+ <div class="stk">
+  <article class="cd"><img src="img/heliora-fachada.webp" alt="Duas torres brancas com aletas cor de cobre vistas da areia da praia" loading="lazy">
+   <div class="cd-g"><span class="tag"><i></i>Lançamento</span><span class="tag">Copacabana</span></div>
+   <div class="cd-c"><h3 class="d">Heliora</h3><div class="cd-m"><p>Duas torres de frente para o mar, com plantas de 56 a 214 m² e lazer completo no térreo.</p><a class="lk" href="#heliora"><span>Ver o projeto e o tour 3D</span><i></i></a></div></div>
+  </article>
+  <article class="cd"><img src="img/emp-joa.webp" alt="Prédio baixo em terraços na encosta de mata, sobre o mar" loading="lazy">
+   <div class="cd-g"><span class="tag"><i></i>Em obras</span><span class="tag">Joá</span></div>
+   <div class="cd-c"><h3 class="d">Mirante Joá</h3><div class="cd-m"><p>Casas suspensas em terraços na encosta, cada uma com piscina de borda e vista para o mar aberto.</p></div></div>
+  </article>
+  <article class="cd"><img src="img/emp-urca.webp" alt="Prédio com fachada de arcos de concreto junto a uma enseada com veleiros" loading="lazy">
+   <div class="cd-g"><span class="tag"><i></i>Em projeto</span><span class="tag">Urca</span></div>
+   <div class="cd-c"><h3 class="d">Vila Enseada</h3><div class="cd-m"><p>Seis andares em arcos de concreto, na rua mais calma da enseada, a passos da mureta.</p></div></div>
+  </article>
+  <article class="cd"><img src="img/emp-gavea.webp" alt="Prédio modernista sobre pilotis, com cobogós e jardim tropical" loading="lazy">
+   <div class="cd-g"><span class="tag"><i></i>Em projeto</span><span class="tag">Gávea</span></div>
+   <div class="cd-c"><h3 class="d">Pilotis Gávea</h3><div class="cd-m"><p>Térreo livre com jardim, cobogós na fachada e a mata do maciço como vizinha.</p></div></div>
+  </article>
+ </div>
+</section>
+
+<section class="sec he" id="heliora" data-hd="dk">
+ <div class="he-top">
+  <h2 class="d fd">Heliora</h2>
+  <p class="fd"><strong>Copacabana, de frente para o mar.</strong> Duas torres de 15 andares com aletas de cobre, varandas inteiras de vidro e um térreo de clube, com piscina de raia, academia, salão e praça do fogo.</p>
+ </div>
+ <div class="he-sp">
+  <div class="fd"><b>2 torres</b><span>Poente e Nascente</span></div>
+  <div class="fd"><b>108</b><span>apartamentos</span></div>
+  <div class="fd"><b>56 a 214 m²</b><span>do loft à cobertura duplex</span></div>
+  <div class="fd"><b>1 a 4</b><span>suítes</span></div>
+ </div>
+ <div class="he-gal">
+  <figure class="g1" data-rv><img src="img/heliora-living.webp" alt="Sala de estar com piso de travertino e vista para o mar ao pôr do sol" loading="lazy" data-par><figcaption>Estar da cobertura, vista para o mar</figcaption></figure>
+  <figure class="g2" data-rv><img src="img/heliora-varanda.webp" alt="Varanda gourmet com bancada de pedra e vista para a praia" loading="lazy" data-par><figcaption>Varanda gourmet</figcaption></figure>
+  <figure class="g3" data-rv><img src="img/heliora-piscina.webp" alt="Deck de madeira com piscina de raia entre as duas torres" loading="lazy" data-par><figcaption>Piscina e deck no térreo</figcaption></figure>
+ </div>
+
+ <div class="tour" id="tour">
+  <div class="tour-h"><h3 class="d fd">Escolha o seu andar<br>no tour 3D.</h3><p class="fd">Gire a maquete, veja quais unidades estão livres, mude a hora do sol e olhe a vista de cada varanda, com o Pão de Açúcar e o Cristo no horizonte.</p></div>
+  <div class="tv" id="tv">
+   <button class="tv-p" id="tvP" type="button" aria-label="Abrir o tour 3D do Heliora aqui na página">
+    <img src="img/tour-capa.webp" alt="" loading="lazy">
+    <span class="tv-b"><i><svg aria-hidden="true"><use href="#play"/></svg></i>Abrir o tour 3D</span>
+    <span class="tv-n">Maquete interativa · carrega só quando você abre</span>
+   </button>
+  </div>
+  <div class="tv-x"><span>Funciona no computador e no celular.</span><a class="lk" href="tour/index.html" target="_blank" rel="noopener"><span>Abrir em tela cheia</span><i></i></a></div>
+ </div>
+</section>
+
+<section class="sec" id="bairros" data-hd="lt">
+ <div class="br">
+  <div class="br-l">
+   <h2 class="h2 d fd">O Rio de cada projeto.</h2>
+   <div class="br-list" id="brL">
+    <div class="br-i on" data-i="0"><button type="button" aria-expanded="true"><b>Copacabana</b><span>Heliora</span></button><div class="br-m"><img src="img/hero-orla.webp" alt="" loading="lazy"></div><p>Calçadão na porta, quiosques, o Leme a uma caminhada e o Pão de Açúcar emoldurando o fim da praia.</p></div>
+    <div class="br-i" data-i="1"><button type="button" aria-expanded="false"><b>Joá</b><span>Mirante Joá</span></button><div class="br-m"><img src="img/emp-joa.webp" alt="" loading="lazy"></div><p>Encosta de mata atlântica sobre o mar aberto, entre São Conrado e a Barra, com silêncio de casa de campo.</p></div>
+    <div class="br-i" data-i="2"><button type="button" aria-expanded="false"><b>Urca</b><span>Vila Enseada</span></button><div class="br-m"><img src="img/emp-urca.webp" alt="" loading="lazy"></div><p>Ruas tranquilas, a mureta no fim da tarde e os barcos ancorados na enseada.</p></div>
+    <div class="br-i" data-i="3"><button type="button" aria-expanded="false"><b>Gávea</b><span>Pilotis Gávea</span></button><div class="br-m"><img src="img/local-lagoa.webp" alt="" loading="lazy"></div><p>Perto da Lagoa, do Jardim Botânico e das escolas, com a floresta como paisagem de fundo.</p></div>
+   </div>
+  </div>
+  <div class="br-r"><div class="br-pic" id="brP">
+   <img class="on" src="img/hero-orla.webp" alt="Orla de Copacabana ao entardecer" loading="lazy">
+   <img src="img/emp-joa.webp" alt="Encosta do Joá sobre o mar" loading="lazy">
+   <img src="img/emp-urca.webp" alt="Enseada da Urca com veleiros" loading="lazy">
+   <img src="img/local-lagoa.webp" alt="Lagoa com montanhas ao fundo" loading="lazy">
+  </div></div>
+ </div>
+</section>
+
+<section class="sec en" id="entregues" data-hd="lt">
+ <div class="en-h"><h2 class="h2 d fd">Já entregues</h2><p class="fd">Prédios que hoje são casa de alguém, e que continuam com a cara do dia da entrega.</p></div>
+ <div class="en-g">
+  <figure class="fd"><div class="im"><img src="img/entregue-1.webp" alt="Torre com varandas cheias de plantas tropicais" loading="lazy"></div><figcaption><b>Jacarandá</b><span>Leblon</span></figcaption></figure>
+  <figure class="fd"><div class="im"><img src="img/entregue-2.webp" alt="Prédio branco com varandas curvas de frente para o mar" loading="lazy"></div><figcaption><b>Onda Branca</b><span>Ipanema</span></figcaption></figure>
+  <figure class="fd"><div class="im"><img src="img/entregue-3.webp" alt="Prédio de tijolo e vidro em rua arborizada" loading="lazy"></div><figcaption><b>Casa Tijolo</b><span>Botafogo</span></figcaption></figure>
+  <figure class="fd"><div class="im"><img src="img/entregue-4.webp" alt="Condomínio horizontal com brises de madeira e espelho d'água" loading="lazy"></div><figcaption><b>Brisa</b><span>Barra da Tijuca</span></figcaption></figure>
+ </div>
+</section>
+
+<section class="sec ct" id="contato" data-hd="dk">
+ <figure class="ct-pic" data-rv><img src="img/contato-lounge.webp" alt="Sala de atendimento com maquete de duas torres brancas sobre mesa de pedra" loading="lazy" data-par></figure>
+ <div class="ct-c">
+  <h2 class="h2 d fd ct-t">Venha ver a maquete de perto.</h2>
+  <p class="fd">Atendimento com hora marcada no nosso espaço em Copacabana, ou por vídeo, de onde você estiver.</p>
+  <form class="fm fd" id="fm">
+   <label>Nome<input name="n" autocomplete="name" required></label>
+   <label>Telefone<input name="t" type="tel" autocomplete="tel" inputmode="tel" required></label>
+   <label class="full">Interesse<select name="i"><option>Heliora · Copacabana</option><option>Mirante Joá</option><option>Vila Enseada · Urca</option><option>Pilotis Gávea</option><option>Quero conhecer todos</option></select></label>
+  </form>
+  <div class="ct-a fd"><button class="wa" type="submit" form="fm"><svg aria-hidden="true"><use href="#wa"/></svg><span>Enviar pelo WhatsApp</span></button><a class="lk" href="#tour"><span>Ou faça o tour 3D</span><i></i></a></div>
+ </div>
+</section>
+</main>
+<footer class="ft">
+ <div class="ft-wv" aria-hidden="true"></div>
+ <div class="ft-in">
+  <a class="logo" href="#topo" aria-label="ARPO, voltar ao início"><svg viewBox="0 0 438.02 152.01" aria-hidden="true"><use href="#lg"/></svg></a>
+ </div>
+</footer>
+
+<script>
+(function(){
+var d=document,h=d.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,mob=matchMedia('(max-width: 860px)').matches;
+if(rm)h.classList.add('rm');
+/* tour sob demanda */
+var tvP=d.getElementById('tvP');
+tvP.addEventListener('click',function(){if(location.protocol==='file:'){window.open('https://ronaldoap.github.io/sites/arpo/tour/','_blank');return;}var f=d.createElement('iframe');f.src='tour/index.html';f.title='Tour 3D do Heliora';f.allow='fullscreen';f.setAttribute('allowfullscreen','');d.getElementById('tv').appendChild(f);tvP.remove();});
+/* bairros */
+var items=[].slice.call(d.querySelectorAll('.br-i')),pics=[].slice.call(d.querySelectorAll('#brP img'));
+function setB(k){items.forEach(function(it,i){var on=i===k;it.classList.toggle('on',on);it.querySelector('button').setAttribute('aria-expanded',on)});pics.forEach(function(p,i){p.classList.toggle('on',i===k)});if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},50)}
+items.forEach(function(it,i){var b=it.querySelector('button');b.addEventListener('click',function(){setB(i)});b.addEventListener('mouseenter',function(){if(!mob)setB(i)})});
+/* formulário -> WhatsApp */
+d.getElementById('fm').addEventListener('submit',function(e){e.preventDefault();var f=e.target,m='Olá, sou '+f.n.value+' ('+f.t.value+'). Tenho interesse em: '+f.i.value+'.';window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank','noopener')});
+/* cor do topo */
+var hd=d.getElementById('hd'),secs=[].slice.call(d.querySelectorAll('[data-hd]'));
+var links=[].slice.call(d.querySelectorAll('.nav a'));
+function onScroll(){hd.classList.toggle('sc',window.scrollY>24);var y=40,cur=null;secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)cur=s});if(cur)hd.classList.toggle('lt',cur.getAttribute('data-hd')==='lt');
+ var mid=innerHeight*.45,act=null;links.forEach(function(a){var t=d.querySelector(a.getAttribute('href'));if(!t)return;var r=t.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid)act=a});links.forEach(function(a){a.classList.toggle('on',a===act&&!a.classList.contains('nav-tour'))});}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* loader */
+var ld=d.getElementById('ld');
+function ready(){if(rm){ld.remove();h.classList.add('ready');return}ld.classList.add('out');h.classList.add('ready');setTimeout(function(){ld.remove()},1300)}
+var nIn=rm?1:0,fired=0;function go(){if(++nIn===2&&!fired){fired=1;setTimeout(ready,280)}}
+var wdg=ld.querySelector('.wd');if(!rm&&wdg)wdg.addEventListener('animationend',go,{once:true});
+setTimeout(function(){if(!fired){fired=1;ready()}},6500);
+var hi=new Image();hi.onload=hi.onerror=go;hi.src='img/hero-orla.webp';
+if(rm){h.classList.add('no-gs');return}
+function load(src,cb){var s=d.createElement('script');s.src=src;s.async=true;s.onload=function(){cb()};s.onerror=function(){cb(true)};d.head.appendChild(s)}
+load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js',function(e){
+ if(e||!window.gsap){h.classList.add('no-gs');return}
+ load('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js',function(e2){
+  if(e2||!window.ScrollTrigger){h.classList.add('no-gs');return}
+  load('https://unpkg.com/lenis@1.1.13/dist/lenis.min.js',function(){init()});
+ });
+});
+function init(){
+ var g=gsap,ST=ScrollTrigger;g.registerPlugin(ST);
+ if(window.Lenis){try{var lenis=new Lenis({lerp:.09});lenis.on('scroll',ST.update);g.ticker.add(function(t){lenis.raf(t*1000)});g.ticker.lagSmoothing(0);
+  d.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=d.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:a.getAttribute('href')==='#tour'?-60:0,duration:1.4})}})});}catch(er){}}
+ g.to('.hero-m',{yPercent:14,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ g.to('.hero-c',{yPercent:-16,opacity:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ /* manifesto palavra a palavra */
+ var mf=d.getElementById('mfT'),ws=mf.textContent.trim().split(/\s+/);mf.innerHTML=ws.map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');
+ g.to('#mfT .w',{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:mf,start:'top 78%',end:'bottom 42%',scrub:true}});
+ d.querySelectorAll('[data-rv]').forEach(function(f){g.fromTo(f,{clipPath:'inset(0% 0% 100% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.5,ease:'expo.inOut',scrollTrigger:{trigger:f,start:'top 85%'}})});
+ d.querySelectorAll('[data-par]').forEach(function(im){g.fromTo(im,{yPercent:-6,scale:1.14},{yPercent:6,scale:1.14,ease:'none',scrollTrigger:{trigger:im.parentNode,start:'top bottom',end:'bottom top',scrub:true}})});
+ d.querySelectorAll('.fd').forEach(function(el){g.to(el,{opacity:1,y:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}})});
+ /* cartões empilhados: o de baixo encolhe */
+ var cds=[].slice.call(d.querySelectorAll('.cd'));
+  cds.forEach(function(c){g.fromTo(c.querySelector('img'),{scale:1.15},{scale:1,ease:'none',scrollTrigger:{trigger:c,start:'top bottom',end:'top top',scrub:true}})});
+ addEventListener('load',function(){ST.refresh()});
+}
+})();
+</script>
+</body>
+</html>

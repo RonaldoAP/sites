@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Heliora · tour 3D do empreendimento</title>
+<meta name="description" content="Tour 3D do Heliora: maquete interativa, espelho de unidades, plantas e simulador de sol.">
+<meta name="theme-color" content="#0d1118">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230d1118'/%3E%3Cpath d='M9 23a11 11 0 0 1 22 0' fill='none' stroke='%23f2a65a' stroke-width='3'/%3E%3Cpath d='M7 27h26M11 31h18' stroke='%23eef1f6' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="3140 230 6550 6630"><g transform="matrix(1 0 0 -1 0 7092)" fill="currentColor"><path d="M6255 6844 c-540 -35 -1107 -229 -1555 -532 -473 -320 -848 -752 -1091 -1256 -133 -276 -216 -536 -273 -856 -43 -240 -52 -602 -22 -880 40 -374 177 -822 362 -1188 l53 -103 -123 -367 c-68 -202 -191 -570 -274 -818 -84 -249 -152 -459 -152 -469 0 -9 13 -22 29 -28 26 -10 29 -14 24 -45 -6 -32 -5 -34 18 -27 41 13 936 298 1314 420 198 63 368 115 378 115 9 0 52 -17 95 -39 366 -184 756 -294 1171 -332 164 -14 498 -7 659 16 954 132 1766 659 2266 1468 163 264 318 632 401 952 79 307 117 688 96 982 -54 781 -356 1473 -881 2017 -509 527 -1157 853 -1895 952 -108 14 -482 26 -600 18z m391 -684 c357 -29 650 -108 959 -259 419 -206 770 -514 1030 -906 200 -301 323 -625 371 -979 23 -168 23 -508 0 -680 -163 -1209 -1161 -2141 -2372 -2217 -427 -26 -824 44 -1212 214 -107 47 -284 143 -339 183 -17 13 -39 24 -49 24 -9 0 -222 -65 -472 -145 -250 -80 -456 -145 -457 -143 -2 2 62 197 141 433 79 237 144 442 144 458 0 16 -18 53 -44 90 -418 599 -554 1426 -351 2127 45 152 82 245 155 390 200 391 505 732 880 982 473 316 1064 472 1616 428z"/><path d="M5323 5236 c-23 -7 -56 -23 -75 -34 -51 -32 -199 -190 -245 -262 -147 -229 -180 -534 -92 -832 67 -225 149 -397 299 -629 190 -292 313 -450 510 -653 296 -305 545 -476 927 -635 282 -118 490 -185 607 -197 81 -8 258 20 362 58 144 52 309 168 373 262 64 96 130 313 138 457 l6 95 -31 36 c-22 24 -112 78 -294 176 -432 232 -487 254 -555 218 -17 -8 -81 -73 -141 -143 -178 -207 -215 -243 -245 -243 -38 0 -287 127 -403 205 -135 92 -223 166 -334 281 -132 137 -275 333 -355 486 l-18 36 72 79 c95 101 134 162 172 268 39 108 37 141 -20 290 -51 133 -92 243 -163 434 -58 157 -101 221 -161 240 -57 17 -287 22 -334 7z"/></g></symbol>
+  <symbol id="mark" viewBox="0 0 40 40"><path d="M8.5 22.5a11.5 11.5 0 0 1 23 0" fill="none" stroke="var(--sun)" stroke-width="3.2" stroke-linecap="round"/><path d="M5 27h30M9.5 31.5h21M14 36h12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.3s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.6 2.5c0 5.6-7.6 10.2-7.6 10.2z" fill="var(--hf,none)" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="units" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 9.2h16M4 14.8h16M12 3.5v17" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="explode" viewBox="0 0 24 24"><path d="M5 5.5h14M5 11.5h14M5 17.5h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 1.8v2M12 20v2.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></symbol>
+  <symbol id="model" viewBox="0 0 24 24"><path d="M7 21V6l5-2.5L17 6v15M4 21h16M10 9h4M10 12.5h4M10 16h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="leisure" viewBox="0 0 24 24"><path d="M3 16.5c1.5 0 1.5 1.2 3 1.2s1.5-1.2 3-1.2 1.5 1.2 3 1.2 1.5-1.2 3-1.2 1.5 1.2 3 1.2 1.5-1.2 3-1.2M8 14V5.5a2 2 0 0 1 4 0M14 14V5.5a2 2 0 0 1 4 0M8 8h6M8 11.5h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4.5v4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1" fill="currentColor"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.05" fill="currentColor"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="sunico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<div id="loader" role="status" aria-live="polite">
+  <div class="ld-in">
+    <svg class="ld-logo" viewBox="0 0 220 64" aria-label="Heliora">
+      <path class="ld-arc" d="M14 36a18 18 0 0 1 36 0" fill="none" stroke="#f2a65a" stroke-width="4.4" stroke-linecap="round" pathLength="1"/>
+      <path class="ld-fl" d="M8 43.5h48M15 50.5h34M22 57.5h20" fill="none" stroke="#eef1f6" stroke-width="3.6" stroke-linecap="round"/>
+      <text x="72" y="45" fill="#eef1f6" font-family="Switzer, system-ui, sans-serif" font-size="34" font-weight="500" letter-spacing="-1">Heliora</text>
+    </svg>
+    <p class="ld-tag"><em>a luz certa</em> para cada hora do dia</p>
+    <div class="ld-bar" aria-hidden="true"><i id="ldBar"></i></div>
+    <div class="ld-meta"><span id="ldStep">Preparando a maquete</span><span><b id="ldNum">00</b>%</span></div>
+  </div>
+</div>
+
+<main id="stage">
+  <canvas id="scene" aria-label="Maquete 3D do Heliora. Arraste para girar e use a pinça ou a roda do mouse para aproximar."></canvas>
+  <div id="hotspots" aria-hidden="false"></div>
+</main>
+
+<header class="top">
+  <button class="brand" id="brandBtn" type="button" aria-label="Sobre o Heliora">
+    <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
+    <span class="brand-tx"><b>Heliora</b><small>Residencial · Orla de Copacabana</small></span>
+    <svg class="brand-i" aria-hidden="true"><use href="#info"/></svg>
+  </button>
+  <div class="top-r">
+    <button class="fav-pill" id="favBtn" type="button" aria-haspopup="dialog" aria-controls="favs">
+      <svg aria-hidden="true"><use href="#heart"/></svg><span class="fav-lbl">Favoritas</span><b id="favCount">0</b>
+    </button>
+    <a class="wa-btn top-wa" id="tableBtn" href="https://wa.me/5551995658230?text=Ol%C3%A1!%20Quero%20a%20tabela%20de%20pre%C3%A7os%20do%20Heliora." target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="#wa"/></svg><span class="wa-l">Quero a tabela</span><span class="wa-s">Tabela</span>
+    </a>
+  </div>
+</header>
+
+<button class="filter-pill" id="filterPill" type="button" hidden></button>
+
+<aside class="panel sheet" id="panel" aria-label="Plantas e espelho de unidades">
+  <div class="sheet-grab" aria-hidden="true"><i></i></div>
+  <button class="sheet-x" type="button" data-close aria-label="Fechar"><svg><use href="#close"/></svg></button>
+  <div class="panel-scroll">
+    <section class="pn-sec">
+      <div class="pn-head">
+        <h2>Escolha a planta</h2>
+        <button class="link-btn" id="clearTyp" type="button" hidden>Limpar</button>
+      </div>
+      <p class="pn-sub">Selecione uma ou mais e veja onde estão na maquete.</p>
+      <div class="typ-list" id="typList"></div>
+      <label class="switch"><input type="checkbox" id="onlyFree"><span class="sw" aria-hidden="true"></span>Mostrar só as disponíveis</label>
+    </section>
+    <section class="pn-sec">
+      <div class="pn-head"><h2>Espelho de unidades</h2></div>
+      <div class="legend" id="legend"></div>
+      <div class="grid" id="grid" role="grid" aria-label="Espelho de unidades por andar e final"></div>
+    </section>
+    <p class="credit">Relevo: Terrain Tiles (Mapzen/AWS, SRTM).</p>
+  </div>
+</aside>
+
+<div class="dock" id="dock">
+  <div class="sunbox" id="sunbox">
+    <svg class="sun-arc" viewBox="0 0 64 34" aria-hidden="true">
+      <path d="M4 30a28 28 0 0 1 56 0" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="1.4" stroke-dasharray="2 3"/>
+      <path d="M1 30.5h62" stroke="currentColor" stroke-opacity=".35" stroke-width="1.2"/>
+      <circle id="sunDot" cx="32" cy="2" r="4.2" fill="#f2a65a"/>
+    </svg>
+    <div class="sun-read"><output id="hourOut" for="sunRange">09:00</output><small id="sunLbl">Manhã</small></div>
+    <div class="sun-track">
+      <input type="range" id="sunRange" min="6" max="22" step="0.25" value="9" aria-label="Hora do dia para a posição do sol" aria-valuetext="9 horas">
+      <div class="sun-ticks" aria-hidden="true"><span>6h</span><span>14h</span><span>22h</span></div>
+    </div>
+  </div>
+  <nav class="bar" aria-label="Vistas">
+    <button class="bar-btn only-m" id="unitsBtn" type="button" aria-controls="panel"><svg aria-hidden="true"><use href="#units"/></svg><span>Unidades</span></button>
+    <div class="modes" role="group" aria-label="Modo da maquete">
+      <span class="mode-ink" aria-hidden="true"></span>
+      <button class="bar-btn mode" data-mode="maquete" type="button" aria-pressed="true"><svg aria-hidden="true"><use href="#model"/></svg><span>Maquete</span></button>
+      <button class="bar-btn mode" data-mode="explodir" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#explode"/></svg><span>Explodir</span></button>
+      <button class="bar-btn mode" data-mode="lazer" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#leisure"/></svg><span>Lazer</span></button>
+    </div>
+    <button class="bar-btn only-m" id="resetBtnM" type="button"><svg aria-hidden="true"><use href="#home"/></svg><span>Vista</span></button>
+  </nav>
+</div>
+
+<div class="tools" aria-label="Câmera">
+  <button class="tool compass" id="compass" type="button" aria-label="Olhar para o norte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-opacity=".35"/><g id="needle"><path d="M12 6.2l2.6 6h-5.2z" fill="#f2a65a"/><path d="M12 17.8l-2.6-5.6h5.2z" fill="currentColor" opacity=".5"/><text x="12" y="5" text-anchor="middle" font-size="4.6" font-weight="700" fill="#eef1f6" font-family="Switzer,sans-serif">N</text></g></svg></button>
+  <button class="tool only-d" id="zoomIn" type="button" aria-label="Aproximar"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+  <button class="tool only-d" id="zoomOut" type="button" aria-label="Afastar"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+  <button class="tool only-d" id="resetBtn" type="button" aria-label="Voltar à vista inicial"><svg aria-hidden="true"><use href="#home"/></svg></button>
+  <button class="tool" id="playBtn" type="button" aria-label="Tour guiado: a maquete se apresenta sozinha" aria-pressed="false" title="Tour guiado"><svg aria-hidden="true"><use href="#play"/></svg></button>
+  <button class="tool" id="helpBtn" type="button" aria-label="Como navegar"><svg aria-hidden="true"><use href="#help"/></svg></button>
+</div>
+
+<aside class="ficha sheet" id="ficha" aria-label="Ficha da unidade" tabindex="-1">
+  <div class="sheet-grab" aria-hidden="true"><i></i></div>
+  <button class="sheet-x" type="button" data-close aria-label="Fechar a ficha"><svg><use href="#close"/></svg></button>
+  <div class="ficha-scroll" id="fichaBody"></div>
+</aside>
+
+<aside class="favs sheet" id="favs" role="dialog" aria-label="Unidades favoritas">
+  <div class="sheet-grab" aria-hidden="true"><i></i></div>
+  <button class="sheet-x" type="button" data-close aria-label="Fechar"><svg><use href="#close"/></svg></button>
+  <div class="favs-in">
+    <h2>Suas favoritas</h2>
+    <ul class="fav-list" id="favList"></ul>
+    <a class="wa-btn wide" id="tableBtn2" href="https://wa.me/5551995658230" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>Quero a tabela</span></a>
+  </div>
+</aside>
+
+<aside class="about sheet" id="about" role="dialog" aria-label="Sobre o Heliora">
+  <div class="sheet-grab" aria-hidden="true"><i></i></div>
+  <button class="sheet-x" type="button" data-close aria-label="Fechar"><svg><use href="#close"/></svg></button>
+  <div class="about-in">
+    <svg class="about-mark" aria-hidden="true"><use href="#mark"/></svg>
+    <h2>Duas torres viradas para o sol, sobre um jardim de <em>7.600 m²</em></h2>
+    <p>O Heliora reúne 108 apartamentos em seis plantas, de lofts de 56 m² a coberturas duplex de 214 m², com lazer completo no térreo. Toda a maquete é desenhada em código e roda direto no navegador.</p>
+    <dl class="about-nums">
+      <div><dt>Unidades</dt><dd>108</dd></div>
+      <div><dt>Pavimentos</dt><dd>15</dd></div>
+      <div><dt>Plantas</dt><dd>6</dd></div>
+      <div><dt>Entrega</dt><dd>Dez 2029</dd></div>
+    </dl>
+    <p class="credit">Relevo: Terrain Tiles (Mapzen/AWS, SRTM).</p>
+  </div>
+</aside>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotos ampliadas" hidden>
+  <div class="lb-stage"><figure class="lb-fig"><img id="lbImg" alt=""><figcaption><span id="lbCap"></span><span id="lbN"></span></figcaption></figure></div>
+  <button class="lb-x" type="button" aria-label="Fechar as fotos"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  <button class="lb-nav prev" type="button" aria-label="Foto anterior"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  <button class="lb-nav next" type="button" aria-label="Próxima foto"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+</div>
+<div class="spot-card" id="spotCard" role="dialog" aria-live="polite" hidden></div>
+<div class="tip" id="tip" aria-hidden="true"></div>
+<div class="scrim" id="scrim"></div>
+
+<div class="onb" id="onb" role="dialog" aria-modal="true" aria-labelledby="onbTitle" hidden>
+  <div class="onb-card">
+    <div class="onb-art" id="onbArt" aria-hidden="true"></div>
+    <div class="onb-tx">
+      <span class="onb-step" id="onbStep">1 de 3</span>
+      <h2 id="onbTitle"></h2>
+      <p id="onbText"></p>
+    </div>
+    <div class="onb-foot">
+      <div class="onb-dots" id="onbDots"><i></i><i></i><i></i></div>
+      <div class="onb-btns"><button class="ghost-btn" id="onbSkip" type="button">Pular</button><button class="solid-btn" id="onbNext" type="button">Próximo</button></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
