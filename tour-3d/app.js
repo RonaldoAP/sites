@@ -277,6 +277,9 @@ function bldMat(style) {
 }
 const BK = ['bA', 'bB', 'bC', 'bD'];
 BK.forEach((k, i) => kind(k, box, bldMat(i)));
+const BKF = ['fA', 'fB', 'fC', 'fD'];
+BKF.forEach((k, i) => kind(k, box, facadeMats[i], { cast: false }));
+kind('casa', box, M('#ffffff', { roughness: 0.92 }), { cast: false });
 
 const ni = g => (g.index ? g.toNonIndexed() : g);
 function tint(geo, col) {
@@ -453,7 +456,7 @@ function hAt(x, z) {
   const fx = (x - TG.x0) / TG.step, fz = (z - TG.z0) / TG.step, ix = Math.floor(fx), iz = Math.floor(fz), tx = fx - ix, tz = fz - iz;
   return hRaw(ix, iz) * (1 - tx) * (1 - tz) + hRaw(ix + 1, iz) * tx * (1 - tz) + hRaw(ix, iz + 1) * (1 - tx) * tz + hRaw(ix + 1, iz + 1) * tx * tz;
 }
-const inMount = (x, z) => hAt(x, z) > -4;
+const inMount = (x, z) => hAt(x, z) > 0.8;
 function peakNear(x, z, rad) {
   let best = -1e9, bx = x, bz = z;
   for (let dz = -rad; dz <= rad; dz += 4) for (let dx = -rad; dx <= rad; dx += 4) { const h = hAt(x + dx, z + dz); if (h > best) { best = h; bx = x + dx; bz = z + dz; } }
@@ -545,13 +548,89 @@ function waveNormal() {
   }
   g.putImageData(im, 0, 0); return texOf(c, false);
 }
+const CITY = { x0: -1310, x1: 620, z0: -800, z1: 72 };
+const URB = { ox: -1303, oz: 14, per: 120 };
+function urbanTex() {
+  const n = 512, c4 = n / 4, px = c4 / 30, [c, g] = cnv(n, n);
+  g.fillStyle = '#cdc8be'; g.fillRect(0, 0, n, n);
+  for (let cy = 0; cy < 4; cy++) for (let cx = 0; cx < 4; cx++) {
+    const x = cx * c4, y = cy * c4, sd = cy * 4 + cx;
+    g.fillStyle = ['#cbc6bb', '#d3cec4', '#c4bfb5', '#d0cbc0'][sd % 4]; g.fillRect(x, y, c4, c4);
+    for (let k = 0; k < 6; k++) { const bw = (6 + rnd(sd * 31 + k) * 10) * px, bh = (6 + rnd(sd * 37 + k) * 10) * px; g.fillStyle = `rgba(${140 + rnd(sd + k * 7) * 60 | 0},${135 + rnd(sd + k * 9) * 55 | 0},${125 + rnd(sd + k * 11) * 50 | 0},.55)`; g.fillRect(x + (8 + rnd(sd * 13 + k) * 14) * px, y + (2 + rnd(sd * 17 + k) * 14) * px, bw, bh); }
+    for (let k = 0; k < 5; k++) { if (rnd(sd * 19 + k) < 0.45) continue; const tx = x + (8 + rnd(sd * 23 + k) * 20) * px, ty = y + (1 + rnd(sd * 29 + k) * 20) * px; g.fillStyle = '#5f7a4a'; g.beginPath(); g.arc(tx, ty, (1.6 + rnd(sd * 41 + k) * 1.6) * px, 0, 7); g.fill(); }
+    g.fillStyle = '#dcd8cf'; g.fillRect(x + 6 * px, y + c4 - 8 * px, c4 - 6 * px, 2 * px); g.fillRect(x + 6 * px, y, 2 * px, c4 - 6 * px);
+    g.fillStyle = '#56595e'; g.fillRect(x, y, 6 * px, c4); g.fillRect(x, y + c4 - 6 * px, c4, 6 * px);
+    g.fillStyle = 'rgba(240,236,226,.7)';
+    for (let k = 0; k < 4; k++) { g.fillRect(x + 2.9 * px, y + (k * 7.5 + 1) * px, 0.25 * px, 3 * px); g.fillRect(x + (k * 7.5 + 1) * px, y + c4 - 3.1 * px, 3 * px, 0.25 * px); }
+  }
+  return texOf(c);
+}
+let URBTEX = null;
+const urbMat = () => new THREE.MeshStandardMaterial({ map: URBTEX || (URBTEX = urbanTex()), roughness: 0.97 });
+function urbUV(geo) {
+  const p = geo.attributes.position, uv = new Float32Array(p.count * 2);
+  for (let i = 0; i < p.count; i++) { uv[i * 2] = (p.getX(i) - URB.ox) / URB.per; uv[i * 2 + 1] = (p.getZ(i) - URB.oz) / URB.per; }
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+}
+function rawAt(x, z) { return hAt(x, z) + TG.cut; }
+const inCityRect = (x, z, m = 0) => x > CITY.x0 - m && x < CITY.x1 + m && z > CITY.z0 - m && z < CITY.z1 + 70 + m;
+const isLand = (x, z) => RELEVO && z < 60 && rawAt(x, z) > 0.6;
+function buildLand() {
+  if (!RELEVO) return;
+  const sub = isMobile() ? 2 : 1, st = TG.step * sub;
+  const nx = Math.floor((TG.nx - 1) / sub) + 1, nz = Math.floor((TG.nz - 1) / sub) + 1;
+  const pos = new Float32Array(nx * nz * 3);
+  for (let iz = 0; iz < nz; iz++) for (let ix = 0; ix < nx; ix++) {
+    const i = iz * nx + ix, x = TG.x0 + ix * st, z = TG.z0 + iz * st;
+    const land = z < 60 && hRaw(ix * sub, iz * sub) + TG.cut > 0.6 && !inCityRect(x, z);
+    pos[i * 3] = x; pos[i * 3 + 1] = land ? 0.3 : -6; pos[i * 3 + 2] = z;
+  }
+  const idx = [];
+  for (let iz = 0; iz < nz - 1; iz++) for (let ix = 0; ix < nx - 1; ix++) {
+    const a = iz * nx + ix, b = a + 1, c = a + nx, d = c + 1;
+    if (pos[a * 3 + 1] > 0 || pos[b * 3 + 1] > 0 || pos[c * 3 + 1] > 0 || pos[d * 3 + 1] > 0) idx.push(a, c, b, b, c, d);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setIndex(idx); geo.computeVertexNormals(); urbUV(geo);
+  const m = new THREE.Mesh(geo, urbMat()); m.receiveShadow = true; scene.add(m);
+}
+function buildOutskirts(bld, pick) {
+  if (!RELEVO) return;
+  const mob = isMobile();
+  for (let x = -1285 - 30 * 110; x < 4000; x += 30) for (let z = 2 - 30 * 160; z < 50; z += 30) {
+    if (inCityRect(x, z, 12)) continue;
+    const d = Math.hypot(x, z + 300);
+    if (d > 4400 || rand() > (mob ? 0.5 : 0.85) * (1 - d / 5600)) continue;
+    if (![[0, 0], [11, 11], [-11, 11], [11, -11], [-11, -11]].every(([dx, dz]) => isLand(x + dx, z + dz) && hAt(x + dx, z + dz) < -1)) continue;
+    const w = 15 + rand() * 7, dd = 15 + rand() * 7, h = Math.round((8 + rand() * 30 * (1 - d / 6500)) / 3) * 3 + 1.2;
+    put(BKF[Math.floor(rand() * 4)], x + (rand() - 0.5) * 3, h / 2, z + (rand() - 0.5) * 3, w, h, dd, -1, pick(['#f2efe8', '#ece4d6', '#e5dccd', '#dfe3e6', '#efe4cc', '#e6d6cc', '#d8dcd5']));
+  }
+  const casaC = ['#c96f4a', '#b5543d', '#d98b5f', '#c4664a', '#e6d3b3', '#d9c7a6', '#a9a9a0', '#f0e6d6', '#8fa3b0', '#e8b04f', '#cf7f5a', '#bfae95'];
+  const stp = mob ? 9.5 : 7;
+  for (let x = -4500; x < 4000; x += stp) for (let z = -4800; z < 120; z += stp) {
+    if (Math.hypot(x, z + 300) > 4000) continue;
+    const jx = x + (rand() - 0.5) * stp * 0.6, jz = z + (rand() - 0.5) * stp * 0.6;
+    const hh = hAt(jx, jz);
+    if (hh < 0.4 || hh > 52) continue;
+    if (vnoise(jx * 0.0032 + 7, 0.5, jz * 0.0032 - 3) + (1 - hh / 52) * 0.25 < (inCityRect(jx, jz) && hh < 30 ? 0.05 : 0.5)) continue;
+    const gr = Math.hypot(hAt(jx + 3, jz) - hAt(jx - 3, jz), hAt(jx, jz + 3) - hAt(jx, jz - 3)) / 6;
+    if (gr > 0.85) continue;
+    const w = 4 + rand() * 3.5, dd = 4 + rand() * 3.5, top = hh + 2.8 + rand() * 4.5, bot = hh - 2.5 - gr * 4;
+    put('casa', jx, (top + bot) / 2, jz, w, top - bot, dd, -1, pick(casaC), rand() * 0.5);
+    if (rand() < 0.22) put('casa', jx + (rand() - 0.5) * 2, top + 0.6, jz + (rand() - 0.5) * 2, 1.2, 1.2, 1.2, -1, '#2f6db3');
+  }
+}
 function flat(w, d, x, z, y, mat, recv = true) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = recv; scene.add(m); return m;
 }
 function buildRio() {
   const L = BEACH.x1 - BEACH.x0, cx = (BEACH.x0 + BEACH.x1) / 2;
   // terra firme até a areia
-  flat(16000, 7600, 0, 72 - 3800, 0, M('#c3c2b9', { roughness: 1 }));
+  { const gg = new THREE.PlaneGeometry(CITY.x1 - CITY.x0 + 40, CITY.z1 - CITY.z0 + 20, 1, 1); gg.rotateX(-Math.PI / 2); gg.translate((CITY.x0 + CITY.x1) / 2, 0, (CITY.z0 + CITY.z1) / 2 - 10); urbUV(gg);
+    const gm = new THREE.Mesh(gg, urbMat()); gm.receiveShadow = true; scene.add(gm); }
+  if (!RELEVO) flat(16000, 7600, 0, 72 - 3800, -0.02, M('#c3c2b9', { roughness: 1 }));
+  buildLand();
   // calçadão de ondas
   const ct = calcTex(); ct.repeat.set(L / 6, 10 / 6);
   flat(L, 10, cx, (BEACH.cal0 + BEACH.cal1) / 2, 0.07, new THREE.MeshStandardMaterial({ map: ct, roughness: 0.9 }));
@@ -565,9 +644,10 @@ function buildRio() {
   flat(L + 400, 1.0, cx - 200, BEACH.sea + 6, 0.02, foam(0.45), false);
   flat(L + 400, 0.8, cx - 200, BEACH.sea + 15, 0.0, foam(0.25), false);
   // mar
-  const sg = new THREE.PlaneGeometry(16000, 9000, 90, 50); sg.rotateX(-Math.PI / 2); sg.translate(0, -0.12, 60 + 4500);
+  const sg = new THREE.PlaneGeometry(16000, 17000, 90, 90); sg.rotateX(-Math.PI / 2); sg.translate(0, -0.12, 500);
   const sp = sg.attributes.position, sc = new Float32Array(sp.count * 3), c1 = new THREE.Color('#58b3b0'), c2 = new THREE.Color('#1f6a8c'), c3 = new THREE.Color('#174c6e'), tc2 = new THREE.Color();
-  for (let i = 0; i < sp.count; i++) { const k = (sp.getZ(i) - BEACH.sea) / 260; tc2.copy(c1).lerp(c2, THREE.MathUtils.clamp(k, 0, 1)).lerp(c3, THREE.MathUtils.clamp((k - 1) / 6, 0, 1)); sc[i * 3] = tc2.r; sc[i * 3 + 1] = tc2.g; sc[i * 3 + 2] = tc2.b; }
+  const cBay = new THREE.Color('#2d6b7c');
+  for (let i = 0; i < sp.count; i++) { const k = (sp.getZ(i) - BEACH.sea) / 260; if (sp.getZ(i) < 40) { tc2.copy(cBay); sc[i * 3] = tc2.r; sc[i * 3 + 1] = tc2.g; sc[i * 3 + 2] = tc2.b; continue; } tc2.copy(c1).lerp(c2, THREE.MathUtils.clamp(k, 0, 1)).lerp(c3, THREE.MathUtils.clamp((k - 1) / 6, 0, 1)); sc[i * 3] = tc2.r; sc[i * 3 + 1] = tc2.g; sc[i * 3 + 2] = tc2.b; }
   sg.setAttribute('color', new THREE.BufferAttribute(sc, 3));
   const wn = waveNormal(); wn.repeat.set(500, 280);
   seaMat = new THREE.MeshStandardMaterial({ envMap: ENV, envMapIntensity: 0.9, vertexColors: true, roughness: 0.1, metalness: 0.3, normalMap: wn, normalScale: new THREE.Vector2(0.35, 0.35) });
@@ -676,6 +756,7 @@ function buildRio() {
       bld(x + 6.5, z, w, d, (12 + rand() * 30) * (0.6 + 0.4 * k), pick([0, 1, 3, 3]));
     } else bld(x + (rand() - 0.5) * 3, z + (rand() - 0.5) * 3, 17 + rand() * 6, 17 + rand() * 6, (12 + rand() * 32) * (0.6 + 0.4 * k), pick([0, 1, 1, 2, 3, 3]));
   }
+  buildOutskirts(bld, pick);
 }
 
 function buildSite() {
@@ -1423,7 +1504,7 @@ function planSVG(u) {
 
 /* ---------- horas de sol por unidade ---------- */
 const sunCache = {};
-const BLOCK = () => ['massa', ...BK, 'slab', 'wall', 'unit', 'fin', 'crown', 'lobby', 'glass'].map(k => MESH[k]).filter(Boolean);
+const BLOCK = () => ['massa', ...BK, 'casa', 'slab', 'wall', 'unit', 'fin', 'crown', 'lobby', 'glass'].map(k => MESH[k]).filter(Boolean);
 const sray = new THREE.Raycaster();
 function sunSamples(u) {
   if (sunCache[u.id]) return sunCache[u.id];
