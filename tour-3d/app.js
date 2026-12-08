@@ -1313,8 +1313,7 @@ function renderFicha(u) {
     <div class="f-nav">
       <button class="prev" type="button" data-go="${below ? below.i : ''}" ${below ? '' : 'disabled'}><svg aria-hidden="true"><use href="#arrow"/></svg>${below ? 'Apto ' + below.num : 'Andar abaixo'}</button>
       <button class="next" type="button" data-go="${above ? above.i : ''}" ${above ? '' : 'disabled'}>${above ? 'Apto ' + above.num : 'Andar acima'}<svg aria-hidden="true"><use href="#arrow"/></svg></button>
-    </div>
-    <p class="f-note">Dados de demonstração. Áreas, status e plantas são fictícios.</p>`;
+    </div>`;
   fichaBody.scrollTop = 0;
   initGal(fichaBody.querySelector('.gal'), photoList(u.typ));
   setTimeout(() => fillSunbar(u), 60);
