@@ -252,6 +252,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 .h2{text-wrap:balance}
 @media (min-width:901px){.h2.ct-t{font-size:clamp(2.4rem,4.7vw,5rem)}}
+/* topo solido ao rolar, igual ao menu de baixo */
+.hd{transition:color .5s,background-color .4s,padding .4s var(--eo),border-color .4s;border-bottom:1px solid transparent}
+.hd.sc,.hd.sc.lt{color:var(--sand);background:rgba(15,26,30,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:rgba(239,233,223,.1);padding-top:12px;padding-bottom:12px;pointer-events:auto}
+.fm select{-webkit-appearance:none;-moz-appearance:none;appearance:none;width:100%;padding-right:48px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none' stroke='%23EFE9DF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -424,7 +428,7 @@ d.getElementById('fm').addEventListener('submit',function(e){e.preventDefault();
 /* cor do topo */
 var hd=d.getElementById('hd'),secs=[].slice.call(d.querySelectorAll('[data-hd]'));
 var links=[].slice.call(d.querySelectorAll('.nav a'));
-function onScroll(){var y=40,cur=null;secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)cur=s});if(cur)hd.classList.toggle('lt',cur.getAttribute('data-hd')==='lt');
+function onScroll(){hd.classList.toggle('sc',window.scrollY>24);var y=40,cur=null;secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)cur=s});if(cur)hd.classList.toggle('lt',cur.getAttribute('data-hd')==='lt');
  var mid=innerHeight*.45,act=null;links.forEach(function(a){var t=d.querySelector(a.getAttribute('href'));if(!t)return;var r=t.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid)act=a});links.forEach(function(a){a.classList.toggle('on',a===act&&!a.classList.contains('nav-tour'))});}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 /* loader */
