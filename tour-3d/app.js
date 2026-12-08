@@ -856,7 +856,7 @@ function sunMini(f, h) {
   const q = { 1: [29, 29], 2: [15, 29], 3: [15, 15], 4: [29, 15] }[f];
   const t = ((h - 6) / 12) * Math.PI;
   const sx = 29 + Math.cos(t) * 24, sy = 29 - Math.sin(t) * 24;
-  return `<svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="24" fill="none" stroke="rgba(255,255,255,.22)" stroke-dasharray="2 3"/><rect x="15" y="15" width="28" height="28" rx="2" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.35)"/><rect x="${q[0]}" y="${q[1]}" width="14" height="14" rx="1.5" fill="#f2a65a"/><path d="M29 15v28M15 29h28" stroke="rgba(255,255,255,.35)"/><text x="29" y="10.5" text-anchor="middle" font-size="7" font-weight="600" fill="#eef1f6" font-family="Geist,sans-serif">N</text><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="4" fill="#ffd3a1"/></svg>`;
+  return `<svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="24" fill="none" stroke="rgba(255,255,255,.22)" stroke-dasharray="2 3"/><rect x="15" y="15" width="28" height="28" rx="2" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.35)"/><rect x="${q[0]}" y="${q[1]}" width="14" height="14" rx="1.5" fill="#f2a65a"/><path d="M29 15v28M15 29h28" stroke="rgba(255,255,255,.35)"/><text x="29" y="10.5" text-anchor="middle" font-size="7" font-weight="600" fill="#eef1f6" font-family="Switzer,sans-serif">N</text><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="4" fill="#ffd3a1"/></svg>`;
 }
 function renderFicha(u) {
   const t = TYP[u.typ], f = FACE[u.final];
@@ -1076,7 +1076,7 @@ function planSVG(u) {
       body += rLabel('Quintal privativo · 58 m²', 30, 80, 60, 20, 'g');
     }
   }
-  return `<svg viewBox="0 0 120 ${p.h}" role="img" aria-label="Planta baixa: ${TYP[u.typ].name}" font-family="Geist, system-ui, sans-serif">${defs}${body}</svg>`;
+  return `<svg viewBox="0 0 120 ${p.h}" role="img" aria-label="Planta baixa: ${TYP[u.typ].name}" font-family="Switzer, system-ui, sans-serif">${defs}${body}</svg>`;
 }
 
 /* ---------- horas de sol por unidade ---------- */
