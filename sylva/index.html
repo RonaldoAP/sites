@@ -133,7 +133,7 @@
   <div class="contact__body">
     <h2>Tem um terreno ou um espaço em mente?</h2>
     <p>Mande algumas informações e retornamos em até dois dias úteis para agendar uma visita ao local.</p>
-    <form class="form" action="mailto:contato@sylvaconstrutora.com.br" method="post" enctype="text/plain">
+    <form class="form" onsubmit="event.preventDefault();var b=this.querySelector('[type=submit]');b.textContent='Mensagem enviada ✓';b.disabled=true">
       <label><span>Nome</span><input name="nome" required autocomplete="name"></label>
       <label><span>Cidade</span><input name="cidade" autocomplete="address-level2"></label>
       <label class="full"><span>Tipo de projeto</span><select name="tipo"><option>Casa nova</option><option>Reforma</option><option>Corporativo</option><option>Paisagismo</option></select></label>
