@@ -23,6 +23,7 @@ progress(3, 'Carregando o motor 3D');
 const THREE = await import('three');
 progress(30, 'Carregando os controles de câmera');
 const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
 progress(38, 'Carregando as animações');
 const gsap = window.gsap || makeShim();
 progress(42, 'Carregando as fontes');
@@ -209,6 +210,16 @@ kind('trunk', cyl, M('#7d6455'));
 kind('crown', ico, M('#ffffff', { flatShading: true, roughness: 0.9 }));
 kind('cone', cone, M('#ffffff', { flatShading: true, roughness: 0.9 }));
 kind('disc', disc, M('#d9d3c9'), { cast: false });
+const lampMat = new THREE.MeshStandardMaterial({ color: '#3a3f48', emissive: '#ffcf8a', emissiveIntensity: 0, roughness: 0.5 });
+kind('lamp', ico, lampMat, { cast: false, recv: false });
+const glowMat = new THREE.MeshBasicMaterial({ color: '#ffbf73', transparent: true, opacity: 0, depthWrite: false });
+kind('glow', disc, glowMat, { cast: false, recv: false });
+{
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  for (const k of ['glass', 'lobby', 'water', 'rail', 'car']) { REG[k].mat.envMap = envTex; REG[k].mat.envMapIntensity = k === 'car' ? 0.5 : 0.9; }
+  unitMat.envMap = envTex; unitMat.envMapIntensity = 0.35;
+}
 
 const H = 3.1, SL = 0.35, UH = H - SL, W = 24, Dp = 20, BAL = 1.9;
 const UW = W / 2 - 0.45, UD = Dp / 2 - BAL - 0.3, UXC = 0.3 + UW / 2, UZC = 0.3 + UD / 2;
@@ -361,6 +372,10 @@ function buildSite() {
     else { put('car', x, 0.62, z, 1.9, 0.9, 4.4, -1, c); put('car', x, 1.3, z - 0.3, 1.7, 0.6, 2.4, -1, '#2a2f38'); }
   });
 
+  const lamp = (x, z, h = 5) => { put('mull', x, h / 2, z, 0.16, h, 0.16); put('lamp', x, h + 0.15, z, 0.42, 0.3, 0.42); put('glow', x, 0.09, z, 3.4, 0.02, 3.4); };
+  for (let x = -150; x <= 200; x += 24) if (Math.abs(x - 60) > 12) { lamp(x, 49.5); lamp(x + 12, 62.5); }
+  for (let z = -150; z <= 40; z += 24) { lamp(53.5, z); lamp(66.5, z + 12); }
+  for (const [x, z] of [[-6, 14], [6, 14], [-20, 14], [20, 14], [-30, 14], [30, 14], [-2.6, 34], [2.6, 34], [-2.6, 44], [2.6, 44], [-12, -22], [12, -22], [-30, -22], [30, -22]]) lamp(x, z, 2.6);
   const tones = ['#dcdbd6', '#cfd1d2', '#e4e1da', '#c9ccd1', '#d6d2ca'];
   const blocks = [];
   for (let x = -170; x <= 200; x += 26) for (const z of [78, 104, 132, 162]) blocks.push([x, z, z < 90 ? 0.35 : 1]);
@@ -459,41 +474,54 @@ const SKY = {
   noon: [C('#6c9dd6'), C('#b7d1ea'), C('#e9eef3')],
   morn: [C('#56679a'), C('#cfaab4'), C('#f7cda2')],
   eve: [C('#3f4879'), C('#c98f8d'), C('#f4a872')],
+  night: [C('#070b18'), C('#121a33'), C('#25304a')],
 };
+const cMoon = C('#a9bcff'), cHemiNight = C('#3e4c78'), cHemiGndNight = C('#1a1c22'), cHemiGnd = C('#b8b1a5');
+const moonDir = new THREE.Vector3(-0.45, 0.8, 0.35).normalize();
 const cSunNoon = C('#fff4e6'), cSunWarm = C('#ffa25e');
 const cHemiNoon = C('#dfe9f5'), cHemiWarm = C('#f4cfae');
 const sunDot = $('#sunDot'), hourOut = $('#hourOut'), sunLbl = $('#sunLbl'), sunRange = $('#sunRange');
 const tc = [new THREE.Color(), new THREE.Color(), new THREE.Color()];
 function fmtH(h) { const hh = Math.floor(h), mm = Math.round((h - hh) * 60); return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`; }
-function hourName(h) { return h < 7 ? 'Nascente' : h < 11.5 ? 'Manhã' : h <= 12.5 ? 'Meio-dia' : h < 17 ? 'Tarde' : 'Poente'; }
+function hourName(h) { return h < 7 ? 'Nascente' : h < 11.5 ? 'Manhã' : h <= 12.5 ? 'Meio-dia' : h < 17 ? 'Tarde' : h < 18.7 ? 'Poente' : 'Noite'; }
+function sunDirAt(h) { const t = ((Math.min(h, 18) - 6) / 12) * Math.PI, s = Math.sin(t); return new THREE.Vector3(Math.cos(t), Math.max(s, 0.07) * 0.95, -0.42 * s).normalize(); }
 function setHour(h) {
   state.hour = h;
-  const t = ((h - 6) / 12) * Math.PI;
+  const hd = Math.min(h, 18);
+  const t = ((hd - 6) / 12) * Math.PI;
   const s = Math.sin(t);
-  const el = Math.max(s, 0.07);
-  const dir = new THREE.Vector3(Math.cos(t), el * 0.95, -0.42 * s).normalize();
+  const night = THREE.MathUtils.smoothstep(h, 18.1, 19.4);
+  const dir = sunDirAt(h).lerp(moonDir, night).normalize();
   sun.position.copy(dir).multiplyScalar(200);
   const warm = 1 - THREE.MathUtils.smoothstep(s, 0.05, 0.62);
-  sun.color.copy(cSunNoon).lerp(cSunWarm, warm * 0.9);
-  sun.intensity = 0.55 + 2.35 * Math.pow(Math.max(s, 0), 0.55);
-  hemi.color.copy(cHemiNoon).lerp(cHemiWarm, warm * 0.7);
-  hemi.intensity = 0.62 + 0.5 * s;
+  sun.color.copy(cSunNoon).lerp(cSunWarm, warm * 0.9).lerp(cMoon, night);
+  sun.intensity = THREE.MathUtils.lerp(0.55 + 2.35 * Math.pow(Math.max(s, 0), 0.55), 0.32, night);
+  hemi.color.copy(cHemiNoon).lerp(cHemiWarm, warm * 0.7).lerp(cHemiNight, night);
+  hemi.groundColor.copy(cHemiGnd).lerp(cHemiGndNight, night);
+  hemi.intensity = THREE.MathUtils.lerp(0.62 + 0.5 * s, 0.5, night);
   const side = h < 12 ? SKY.morn : SKY.eve;
-  for (let i = 0; i < 3; i++) tc[i].copy(SKY.noon[i]).lerp(side[i], warm);
+  for (let i = 0; i < 3; i++) tc[i].copy(SKY.noon[i]).lerp(side[i], warm).lerp(SKY.night[i], night);
   skyU.top.value.copy(tc[0]); skyU.mid.value.copy(tc[1]); skyU.bot.value.copy(tc[2]);
   scene.fog.color.copy(tc[2]);
-  unitMat.emissiveIntensity = warm * 0.16;
+  unitMat.emissiveIntensity = warm * 0.16 * (1 - night) + night * 0.62;
+  lampMat.emissiveIntensity = night * 3;
+  glowMat.opacity = night * 0.32;
+  REG.water.mat.emissiveIntensity = 0.45 + night * 1.1;
+  renderer.toneMappingExposure = 1.02 + night * 0.18;
+  document.body.classList.toggle('is-night', night > 0.5);
   hourOut.textContent = fmtH(h);
   sunLbl.textContent = hourName(h);
   sunDot.setAttribute('cx', (32 + Math.cos(Math.PI - t) * 28).toFixed(2));
-  sunDot.setAttribute('cy', (30 - s * 28).toFixed(2));
+  sunDot.setAttribute('cy', (30 - s * 28 + night * 4).toFixed(2));
+  sunDot.setAttribute('fill', night > 0.5 ? '#dfe6ff' : '#f2a65a');
   sunRange.setAttribute('aria-valuetext', `${fmtH(h)}, ${hourName(h).toLowerCase()}`);
   invalidate();
 }
 sunRange.addEventListener('input', () => { gsap.killTweensOf(state, 'hour'); setHour(+sunRange.value); });
-function tweenHour(h) {
+function tweenHour(h, dur = 1.2) {
   const o = { h: state.hour };
-  gsap.to(o, { h, duration: D(1.2), ease: 'power2.inOut', onUpdate: () => { sunRange.value = o.h; setHour(o.h); } });
+  gsap.killTweensOf(state, 'hour');
+  return gsap.to(o, { h, duration: D(dur), ease: 'power2.inOut', onUpdate: () => { sunRange.value = o.h; setHour(o.h); } });
 }
 setHour(state.hour);
 
@@ -709,13 +737,14 @@ function setHover(u, from3d = false) {
 let down = null;
 canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; tip.classList.remove('on'); });
 canvas.addEventListener('pointermove', e => {
-  if (e.pointerType !== 'mouse') return;
+  if (e.pointerType !== 'mouse' || viewing) return;
   lastMouse = { x: e.clientX, y: e.clientY };
   if (e.buttons === 0) hoverQ = true; else tip.classList.remove('on');
 });
 canvas.addEventListener('pointerleave', () => { if (state.hover) setHover(null); tip.classList.remove('on'); });
 canvas.addEventListener('pointerup', e => {
   if (!down) return;
+  if (viewing) { down = null; return; }
   const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
   const quick = performance.now() - down.t < 600;
   down = null;
@@ -757,6 +786,8 @@ function closeSheet(el = openSheet, quick = false) {
     if (popOpen === el) popOpen = null;
   }
   if (el === ficha) {
+    if (viewing) exitView(true, false);
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
     fichaOpen = false;
     if (state.sel) { state.sel = null; paint(); }
   }
@@ -808,7 +839,9 @@ $$('.sheet-grab').forEach(g => {
 const fichaBody = $('#fichaBody');
 function floorName(f) { return f === 1 ? 'Térreo' : f === 14 ? '14º e 15º' : f + 'º'; }
 function select(u, fly = true) {
+  if (viewing) exitView(false);
   state.sel = u; paint();
+  try { history.replaceState(null, '', '#' + u.id); } catch (e) {}
   renderFicha(u);
   openFicha();
   if (fly) frameUnit(u);
@@ -844,7 +877,12 @@ function renderFicha(u) {
       <div><dt>Face</dt><dd class="sm">${f.face}</dd></div>
       <div><dt>Sol</dt><dd class="sm">${f.sol}</dd></div>
     </dl>
+    <div class="f-more">
+      <button type="button" data-view><svg aria-hidden="true"><use href="#eye"/></svg>Ver a vista daqui</button>
+      <button type="button" data-share><svg aria-hidden="true"><use href="#share"/></svg>Compartilhar</button>
+    </div>
     <div class="sunrow">${sunMini(u.final, f.h)}<div><b>Sol da ${f.sol.toLowerCase()}</b><p>${f.txt}</p><button type="button" data-sunh="${f.h}">Ver a fachada às ${Math.floor(f.h)}h${f.h % 1 ? '30' : ''}<svg aria-hidden="true"><use href="#arrow"/></svg></button></div></div>
+    <div class="sunbar" id="sunbar" aria-live="polite"><div class="sb-head"><b>Sol direto na fachada</b><span class="sb-tot">calculando…</span></div><div class="sb-track"></div><div class="sb-ticks"><span>6h</span><span>9h</span><span>12h</span><span>15h</span><span>18h</span></div><p>Simulado na maquete, contando a sombra dos prédios vizinhos e da outra torre.</p></div>
     <div class="f-act">
       <button class="fav-btn" type="button" data-fav aria-pressed="${fav}"><svg aria-hidden="true"><use href="#heart"/></svg><span>${fav ? 'Favoritada' : 'Favoritar'}</span></button>
       <a class="wa-btn" href="${waLink(waText(u))}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Falar sobre o ${u.num}</a>
@@ -856,8 +894,11 @@ function renderFicha(u) {
     <p class="f-note">Dados de demonstração. Áreas, status e plantas são fictícios.</p>`;
   fichaBody.scrollTop = 0;
   initGal(fichaBody.querySelector('.gal'), photoList(u.typ));
+  setTimeout(() => fillSunbar(u), 60);
 }
 fichaBody.addEventListener('click', e => {
+  if (e.target.closest('[data-view]') && state.sel) { enterView(state.sel); return; }
+  if (e.target.closest('[data-share]') && state.sel) { shareUnit(state.sel); return; }
   const s = e.target.closest('[data-sunh]');
   if (s) { tweenHour(+s.dataset.sunh); if (state.sel) frameUnit(state.sel); return; }
   const fv = e.target.closest('[data-fav]');
@@ -1038,6 +1079,158 @@ function planSVG(u) {
   return `<svg viewBox="0 0 120 ${p.h}" role="img" aria-label="Planta baixa: ${TYP[u.typ].name}" font-family="Geist, system-ui, sans-serif">${defs}${body}</svg>`;
 }
 
+/* ---------- horas de sol por unidade ---------- */
+const sunCache = {};
+const BLOCK = () => ['massa', 'slab', 'wall', 'unit', 'fin', 'crown', 'lobby', 'glass'].map(k => MESH[k]).filter(Boolean);
+const sray = new THREE.Raycaster();
+function sunSamples(u) {
+  if (sunCache[u.id]) return sunCache[u.id];
+  if (state.explode > 0.01) return null;
+  const T = TOWERS.find(t => t.id === u.tower);
+  const y = u.c[1] + (u.floor === 14 ? 0 : 0);
+  const faces = [
+    { n: new THREE.Vector3(0, 0, u.sz), o: new THREE.Vector3(u.c[0], y, T.cz + u.sz * (Dp / 2 + 0.35)) },
+    { n: new THREE.Vector3(u.sx, 0, 0), o: new THREE.Vector3(T.cx + u.sx * (W / 2 + 0.7), y, u.c[2]) },
+  ];
+  const objs = BLOCK(), out = [];
+  for (let h = 6; h <= 18.001; h += 0.25) {
+    const d = sunDirAt(h);
+    let lit = false;
+    if (h > 6.2 && h < 17.8) for (const f of faces) {
+      if (f.n.dot(d) < 0.08) continue;
+      sray.set(f.o, d); sray.far = 450;
+      if (!sray.intersectObjects(objs, false).length) { lit = true; break; }
+    }
+    out.push(lit);
+  }
+  return (sunCache[u.id] = out);
+}
+function fillSunbar(u) {
+  const el = $('#sunbar'); if (!el || state.sel !== u) return;
+  const sm = sunSamples(u);
+  if (!sm) { el.querySelector('.sb-tot').textContent = 'feche o modo explodir para calcular'; return; }
+  const q = sm.filter(Boolean).length * 0.25;
+  const hh = Math.floor(q), mm = Math.round((q - hh) * 60);
+  el.querySelector('.sb-tot').textContent = q ? `≈ ${hh}h${mm ? String(mm).padStart(2, '0') : ''} por dia` : 'sem sol direto';
+  el.querySelector('.sb-track').innerHTML = sm.slice(0, -1).map(v => `<i class="${v ? 'on' : ''}"></i>`).join('');
+}
+
+/* ---------- link e compartilhar ---------- */
+const toastEl = document.createElement('div'); toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl);
+let toastT = null;
+function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2400); }
+async function shareUnit(u) {
+  const url = location.origin + location.pathname + '#' + u.id;
+  const t = TYP[u.typ];
+  const data = { title: `Heliora · apto ${u.num}`, text: `Apto ${u.num} da ${u.towerName}: ${t.name}, ${t.area} m². Veja no tour 3D:`, url };
+  try { if (navigator.share && TOUCH) { await navigator.share(data); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); toast('Link da unidade copiado'); } catch (e) { prompt('Copie o link da unidade:', url); }
+}
+
+/* ---------- vista da janela ---------- */
+let viewing = null, look = null, savedView = null;
+const viewBar = document.createElement('div'); viewBar.className = 'viewbar'; viewBar.hidden = true;
+viewBar.innerHTML = `<div class="vb-tx"><b></b><small>${TOUCH ? 'Arraste para olhar em volta' : 'Arraste para olhar em volta'}</small></div><button type="button" class="vb-x">Sair da vista</button>`;
+document.body.appendChild(viewBar);
+viewBar.querySelector('.vb-x').addEventListener('click', () => exitView(true));
+function viewTarget() { const { pos, yaw, pitch } = look; return pos.clone().add(new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(40)); }
+function applyLook() { controls.target.copy(viewTarget()); camera.position.copy(look.pos); camera.lookAt(controls.target); invalidate(); }
+function enterView(u) {
+  if (state.explode > 0.01 || state.mode !== 'maquete') setMode('maquete');
+  const T = TOWERS.find(t => t.id === u.tower);
+  savedView = { fov: camera.fov };
+  const pos = new THREE.Vector3(u.c[0] + u.sx * 1.5, u.c[1] + 0.25, T.cz + u.sz * (Dp / 2 + 0.9));
+  const yaw0 = Math.atan2(u.sx * 0.35, u.sz);
+  viewing = u;
+  look = { pos, yaw: yaw0, pitch: Math.max(-Math.asin(Math.min(0.6, Math.max(0.02, (pos.y - 0.6) / 40))), u.floor <= 2 ? -0.02 : -0.14), yaw0 };
+  hideSpotCard(); tip.classList.remove('on');
+  controls.enabled = false;
+  Object.assign(controls, { minDistance: 1, minPolarAngle: 0.05, maxPolarAngle: Math.PI * 0.62 });
+  halos.forEach(h => (h.visible = false));
+  const from = { fov: camera.fov };
+  const to = viewTarget();
+  const t0 = controls.target.clone(), p0 = camera.position.clone();
+  const o = { p: 0 };
+  if (flyTween) flyTween.kill();
+  flyTween = gsap.to(o, { p: 1, duration: D(1.8), ease: 'power3.inOut', onUpdate: () => {
+    camera.position.lerpVectors(p0, pos, o.p); controls.target.lerpVectors(t0, to, o.p);
+    camera.fov = from.fov + (58 - from.fov) * o.p; camera.updateProjectionMatrix();
+    camera.lookAt(controls.target); invalidate();
+  }, onComplete: () => { flyTween = null; applyLook(); } });
+  viewBar.querySelector('b').textContent = `Vista do ${u.num} · ${floorName(u.floor)} andar`.replace('Térreo andar', 'térreo').replace('14º e 15º andar', 'cobertura');
+  viewBar.hidden = false; gsap.fromTo(viewBar, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: D(0.5), delay: D(0.6) });
+  document.body.classList.add('is-view');
+  if (isMobile() && openSheet) gsap.to(openSheet, { yPercent: 104, duration: D(0.45), ease: 'power3.in' });
+  gsap.to(vo, { x: 0, y: 0, duration: D(1.2), ease: 'power3.inOut', onUpdate: applyOffset });
+}
+function exitView(back = true, reopen = true) {
+  if (!viewing) return;
+  const u = viewing; viewing = null; look = null;
+  document.body.classList.remove('is-view');
+  gsap.to(viewBar, { autoAlpha: 0, duration: D(0.25), onComplete: () => (viewBar.hidden = true) });
+  Object.assign(controls, { minDistance: 22, minPolarAngle: 0.12, maxPolarAngle: Math.PI * 0.468 });
+  const o = { f: camera.fov };
+  gsap.to(o, { f: savedView ? savedView.fov : 34, duration: D(1.2), ease: 'power2.inOut', onUpdate: () => { camera.fov = o.f; camera.updateProjectionMatrix(); invalidate(); } });
+  syncHalo();
+  if (isMobile() && openSheet && reopen) gsap.to(openSheet, { yPercent: 0, duration: D(0.6), ease: 'expo.out' });
+  if (back) frameUnit(u, 1.6); else controls.enabled = true;
+  if (reopen) syncOffset(0.9);
+}
+let lookDrag = null;
+canvas.addEventListener('pointerdown', e => { if (!viewing || flyTween) return; lookDrag = { x: e.clientX, y: e.clientY, yaw: look.yaw, pitch: look.pitch }; canvas.setPointerCapture(e.pointerId); }, true);
+canvas.addEventListener('pointermove', e => {
+  if (!viewing || !lookDrag) return;
+  const k = 0.0042 * (58 / 58);
+  look.yaw = lookDrag.yaw - (e.clientX - lookDrag.x) * k;
+  look.yaw = Math.max(look.yaw0 - 1.45, Math.min(look.yaw0 + 1.45, look.yaw));
+  const minP = -Math.asin(Math.min(0.6, Math.max(0.02, (look.pos.y - 0.6) / 40)));
+  look.pitch = Math.max(minP, Math.min(0.35, lookDrag.pitch + (e.clientY - lookDrag.y) * k));
+  applyLook();
+}, true);
+const endLook = () => (lookDrag = null);
+canvas.addEventListener('pointerup', endLook, true); canvas.addEventListener('pointercancel', endLook, true);
+
+/* ---------- tour guiado ---------- */
+let tourRun = 0;
+const playBtn = $('#playBtn');
+const wait = (ms, id) => new Promise(r => setTimeout(() => r(id === tourRun), ms));
+function stopTour() { if (!tourRun) return; tourRun = 0; playBtn.classList.remove('on'); playBtn.setAttribute('aria-pressed', 'false'); document.body.classList.remove('is-tour'); }
+async function runTour() {
+  const id = ++tourRun;
+  playBtn.classList.add('on'); playBtn.setAttribute('aria-pressed', 'true'); document.body.classList.add('is-tour');
+  if (!onb.hidden) onbClose();
+  if (viewing) exitView(false);
+  if (fichaOpen) closeSheet(ficha);
+  if (isMobile() && openSheet) closeSheet(openSheet, true);
+  const orbit = (deg, dur) => {
+    const off = camera.position.clone().sub(controls.target);
+    const sp = new THREE.Spherical().setFromVector3(off); sp.theta += deg * Math.PI / 180;
+    fly({ target: controls.target.clone(), pos: new THREE.Vector3().setFromSpherical(sp).add(controls.target) }, dur);
+  };
+  while (id === tourRun) {
+    setMode('maquete'); tweenHour(8, 2);
+    if (!await wait(2200, id)) return;
+    orbit(-70, 7); if (!await wait(7200, id)) return;
+    setMode('lazer'); if (!await wait(2600, id)) return;
+    for (const i of [0, 5, 6]) { openSpot(i); if (!await wait(3600, id)) return; }
+    hideSpotCard();
+    setMode('explodir'); if (!await wait(4200, id)) return;
+    setMode('maquete'); tweenHour(17.6, 3); if (!await wait(3600, id)) return;
+    const u = UNITS.find(x => x.floor === 14 && x.status === 'd') || UNITS[UNITS.length - 1];
+    select(u); if (!await wait(2600, id)) return;
+    tweenHour(20.5, 3); if (!await wait(3200, id)) return;
+    enterView(u); if (!await wait(2400, id)) return;
+    const o = { y: look.yaw };
+    gsap.to(o, { y: look.yaw0 + 1.1, duration: 6, ease: 'sine.inOut', onUpdate: () => { if (look) { look.yaw = o.y; applyLook(); } } });
+    if (!await wait(6400, id)) return;
+    exitView(false); closeSheet(ficha);
+    tweenHour(9, 2.5); fly(homeView(), 2.4);
+    if (!await wait(3000, id)) return;
+  }
+}
+playBtn.addEventListener('click', () => (tourRun ? stopTour() : runTour()));
+['pointerdown', 'wheel', 'keydown'].forEach(ev => addEventListener(ev, e => { if (tourRun && !(e.target.closest && e.target.closest('#playBtn'))) stopTour(); }, { capture: true, passive: true }));
+
 /* ---------- favoritos ---------- */
 const favCount = $('#favCount'), favBtn = $('#favBtn'), favList = $('#favList');
 function saveFavs() { try { localStorage.setItem('heliora:favs', JSON.stringify([...state.favs])); } catch (e) {} }
@@ -1199,6 +1392,7 @@ addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (!lb.hidden) return closeLb();
   if (!onb.hidden) return onbClose();
+  if (viewing) return exitView(true);
   if (popOpen) return closeSheet(popOpen);
   if (!spotCard.hidden) return hideSpotCard();
   if (openSheet) return closeSheet(openSheet);
@@ -1240,4 +1434,8 @@ if (isMobile()) gsap.set('#panel', { visibility: 'hidden', yPercent: 104 });
 fly(hv, RM ? 0 : 2.4);
 let introSeen = false;
 try { introSeen = localStorage.getItem('heliora:intro') === '1'; } catch (e) {}
-if (!introSeen) setTimeout(onbOpen, RM ? 200 : 2300);
+const deep = decodeURIComponent(location.hash.slice(1));
+const deepU = UNITS.find(u => u.id === deep);
+if (deepU) setTimeout(() => select(deepU), RM ? 100 : 2500);
+else if (!introSeen) setTimeout(onbOpen, RM ? 200 : 2300);
+addEventListener('hashchange', () => { const u = UNITS.find(x => x.id === decodeURIComponent(location.hash.slice(1))); if (u && u !== state.sel) select(u); });

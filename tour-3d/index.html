@@ -38,6 +38,9 @@
   <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1" fill="currentColor"/></symbol>
   <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.05" fill="currentColor"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="sunico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
 </svg>
 
@@ -108,8 +111,8 @@
     </svg>
     <div class="sun-read"><output id="hourOut" for="sunRange">09:00</output><small id="sunLbl">Manhã</small></div>
     <div class="sun-track">
-      <input type="range" id="sunRange" min="6" max="18" step="0.25" value="9" aria-label="Hora do dia para a posição do sol" aria-valuetext="9 horas">
-      <div class="sun-ticks" aria-hidden="true"><span>6h</span><span>12h</span><span>18h</span></div>
+      <input type="range" id="sunRange" min="6" max="22" step="0.25" value="9" aria-label="Hora do dia para a posição do sol" aria-valuetext="9 horas">
+      <div class="sun-ticks" aria-hidden="true"><span>6h</span><span>14h</span><span>22h</span></div>
     </div>
   </div>
   <nav class="bar" aria-label="Vistas">
@@ -129,6 +132,7 @@
   <button class="tool only-d" id="zoomIn" type="button" aria-label="Aproximar"><svg aria-hidden="true"><use href="#plus"/></svg></button>
   <button class="tool only-d" id="zoomOut" type="button" aria-label="Afastar"><svg aria-hidden="true"><use href="#minus"/></svg></button>
   <button class="tool only-d" id="resetBtn" type="button" aria-label="Voltar à vista inicial"><svg aria-hidden="true"><use href="#home"/></svg></button>
+  <button class="tool" id="playBtn" type="button" aria-label="Tour guiado: a maquete se apresenta sozinha" aria-pressed="false" title="Tour guiado"><svg aria-hidden="true"><use href="#play"/></svg></button>
   <button class="tool" id="helpBtn" type="button" aria-label="Como navegar"><svg aria-hidden="true"><use href="#help"/></svg></button>
 </div>
 
