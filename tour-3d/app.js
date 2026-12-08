@@ -135,8 +135,8 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.02;
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog('#e6ecf1', 520, 3400);
-const camera = new THREE.PerspectiveCamera(34, innerWidth / innerHeight, 1, 6000);
+scene.fog = new THREE.Fog('#e6ecf1', 1400, 9500);
+const camera = new THREE.PerspectiveCamera(34, innerWidth / innerHeight, 1, 14000);
 
 const skyU = { top: { value: new THREE.Color() }, mid: { value: new THREE.Color() }, bot: { value: new THREE.Color() } };
 const sky = new THREE.Mesh(new THREE.SphereGeometry(1300, 32, 16), new THREE.ShaderMaterial({
@@ -441,38 +441,72 @@ function tree(x, z, s = 1, type = 'round', col) {
 
 /* ---------- Rio: mar, areia, calçadão, morros e cidade ---------- */
 const BEACH = { x0: -1300, x1: 640, cal0: 62, cal1: 72, sea: 134 };
-const MOUNTS = [];
 const cristoMat = new THREE.MeshStandardMaterial({ color: '#ece8df', roughness: 0.7, emissive: '#dfe6ff', emissiveIntensity: 0 });
-const mountMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 });
 let seaMat = null;
 function vnoise(x, y, z) { return Math.sin(x * 1.7 + y * 3.1 + z * 2.3) * 0.5 + Math.sin(x * 3.9 - z * 2.7 + y * 1.3) * 0.3 + Math.sin(x * 7.3 + z * 6.1 - y * 5.2) * 0.2; }
-function mountain(x, z, rx, h, rz, { steep = 1, rock = 0.4, seed = 0, rotY = 0 } = {}) {
-  MOUNTS.push([x, z, rx * 1.08, rz * 1.08]);
-  const g = new THREE.SphereGeometry(1, 80, 30, 0, Math.PI * 2, 0, Math.PI / 2);
-  const p = g.attributes.position;
-  for (let i = 0; i < p.count; i++) {
-    const vx = p.getX(i), vy = p.getY(i), vz = p.getZ(i);
-    const n = vnoise(vx * 2.2 + seed, vy * 2.4, vz * 2.2 - seed) + 0.35 * vnoise(vx * 6 - seed, vy * 5, vz * 6 + seed);
-    const rr = 1 + n * 0.07 * (1 - vy * 0.4);
-    p.setXYZ(i, vx * rr * rx, Math.pow(vy, steep) * h * (1 + n * 0.04), vz * rr * rz);
+/* relevo real do Rio (Terrain Tiles da AWS/Mapzen), girado para a praia ficar no eixo x e em escala 0,6 */
+const TG = { x0: -6400, z0: -6400, step: 20, nx: 541, nz: 501, cut: 20 };
+const RELEVO = await fetch(new URL('rio-relevo.bin', import.meta.url)).then(r => (r.ok ? r.arrayBuffer() : null)).then(b => b && new Int16Array(b)).catch(() => null);
+function hRaw(ix, iz) { ix = Math.max(0, Math.min(TG.nx - 1, ix)); iz = Math.max(0, Math.min(TG.nz - 1, iz)); return RELEVO[iz * TG.nx + ix] / 10 - TG.cut; }
+function hAt(x, z) {
+  if (!RELEVO) return -99;
+  const fx = (x - TG.x0) / TG.step, fz = (z - TG.z0) / TG.step, ix = Math.floor(fx), iz = Math.floor(fz), tx = fx - ix, tz = fz - iz;
+  return hRaw(ix, iz) * (1 - tx) * (1 - tz) + hRaw(ix + 1, iz) * tx * (1 - tz) + hRaw(ix, iz + 1) * (1 - tx) * tz + hRaw(ix + 1, iz + 1) * tx * tz;
+}
+const inMount = (x, z) => hAt(x, z) > -4;
+function peakNear(x, z, rad) {
+  let best = -1e9, bx = x, bz = z;
+  for (let dz = -rad; dz <= rad; dz += 4) for (let dx = -rad; dx <= rad; dx += 4) { const h = hAt(x + dx, z + dz); if (h > best) { best = h; bx = x + dx; bz = z + dz; } }
+  return new THREE.Vector3(bx, best, bz);
+}
+function canopyTex() {
+  const n = 512, [c, g] = cnv(n, n);
+  g.fillStyle = '#c9c9c9'; g.fillRect(0, 0, n, n);
+  for (let i = 0; i < 5200; i++) {
+    const x = rnd(i * 3 + 1) * n, y = rnd(i * 5 + 2) * n, rr = 2 + rnd(i * 7 + 3) * 7, l = 150 + rnd(i * 11 + 4) * 105;
+    for (const [ox, oy] of [[0, 0], [n, 0], [-n, 0], [0, n], [0, -n]]) {
+      const gr = g.createRadialGradient(x + ox - rr * 0.3, y + oy - rr * 0.3, 0, x + ox, y + oy, rr);
+      gr.addColorStop(0, `rgb(${l},${l},${l})`); gr.addColorStop(1, `rgba(${l * 0.55},${l * 0.55},${l * 0.55},0)`);
+      g.fillStyle = gr; g.beginPath(); g.arc(x + ox, y + oy, rr, 0, 7); g.fill();
+    }
   }
-  g.rotateY(rotY); g.computeVertexNormals();
-  const nr = g.attributes.normal, col = new Float32Array(p.count * 3);
-  const g1 = new THREE.Color('#4c6b3a'), g2 = new THREE.Color('#38552f'), rk = new THREE.Color('#857e73'), t = new THREE.Color();
-  let top = -1, ti = 0;
-  for (let i = 0; i < p.count; i++) {
-    const y = p.getY(i);
-    if (y > top) { top = y; ti = i; }
-    const n2 = vnoise(p.getX(i) * 0.03 + seed, y * 0.05, p.getZ(i) * 0.03);
-    const rocky = THREE.MathUtils.smoothstep(1 - nr.getY(i) + rock * 0.55 + n2 * 0.14, 0.62, 0.86);
-    t.copy(g1).lerp(g2, 0.5 + 0.5 * n2).lerp(rk, rocky);
+  return texOf(c);
+}
+function buildTerrain() {
+  if (!RELEVO) return;
+  const sub = isMobile() ? 2 : 1, st = TG.step * sub;
+  const nx = Math.floor((TG.nx - 1) / sub) + 1, nz = Math.floor((TG.nz - 1) / sub) + 1;
+  const pos = new Float32Array(nx * nz * 3), uv = new Float32Array(nx * nz * 2);
+  for (let iz = 0; iz < nz; iz++) for (let ix = 0; ix < nx; ix++) {
+    const i = iz * nx + ix, x = TG.x0 + ix * st, z = TG.z0 + iz * st, h = hRaw(ix * sub, iz * sub);
+    pos[i * 3] = x; pos[i * 3 + 1] = h > 0 ? h : -6; pos[i * 3 + 2] = z;
+    uv[i * 2] = x / 46; uv[i * 2 + 1] = z / 46;
+  }
+  const idx = [];
+  for (let iz = 0; iz < nz - 1; iz++) for (let ix = 0; ix < nx - 1; ix++) {
+    const a = iz * nx + ix, b = a + 1, c = a + nx, d = c + 1;
+    if (pos[a * 3 + 1] > 0 || pos[b * 3 + 1] > 0 || pos[c * 3 + 1] > 0 || pos[d * 3 + 1] > 0) idx.push(a, c, b, b, c, d);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  geo.setIndex(idx); geo.computeVertexNormals();
+  const nr = geo.attributes.normal, col = new Float32Array(nx * nz * 3);
+  const f1 = new THREE.Color('#2c4524'), f2 = new THREE.Color('#46652f'), f3 = new THREE.Color('#5d7344'), r1 = new THREE.Color('#6f6a62'), r2 = new THREE.Color('#a29d92'), t = new THREE.Color(), rk = new THREE.Color();
+  for (let i = 0; i < nx * nz; i++) {
+    const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2], slope = 1 - nr.getY(i);
+    const n1 = vnoise(x * 0.011, y * 0.02, z * 0.011), n2 = vnoise(x * 0.06, y * 0.05, z * 0.06);
+    t.copy(f1).lerp(f2, 0.5 + 0.45 * n1);
+    if (y < 30) t.lerp(f3, (1 - y / 30) * 0.5);
+    rk.copy(r1).lerp(r2, 0.5 + 0.5 * vnoise(x * 0.02, y * 0.15, z * 0.02));
+    rk.multiplyScalar(0.82 + 0.18 * Math.sin(y * 0.9 + n2 * 3));
+    t.lerp(rk, THREE.MathUtils.smoothstep(slope + n2 * 0.07, 0.36, 0.56));
     col[i * 3] = t.r; col[i * 3 + 1] = t.g; col[i * 3 + 2] = t.b;
   }
-  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  const m = new THREE.Mesh(g, mountMat); m.position.set(x, -0.5, z); scene.add(m);
-  return new THREE.Vector3(x + p.getX(ti), top - 0.5, z + p.getZ(ti));
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, map: canopyTex(), roughness: 0.96 }));
+  m.receiveShadow = true; scene.add(m);
 }
-const inMount = (x, z) => MOUNTS.some(([mx, mz, rx, rz]) => ((x - mx) / rx) ** 2 + ((z - mz) / rz) ** 2 < 1);
 function cristo(pos, s) {
   const g = new THREE.Group();
   const add = (geo, y) => { const m = new THREE.Mesh(geo, cristoMat); m.position.y = y; g.add(m); };
@@ -517,7 +551,7 @@ function flat(w, d, x, z, y, mat, recv = true) {
 function buildRio() {
   const L = BEACH.x1 - BEACH.x0, cx = (BEACH.x0 + BEACH.x1) / 2;
   // terra firme até a areia
-  flat(7000, 3600, 0, 72 - 1800, 0, M('#c3c2b9', { roughness: 1 }));
+  flat(16000, 7600, 0, 72 - 3800, 0, M('#c3c2b9', { roughness: 1 }));
   // calçadão de ondas
   const ct = calcTex(); ct.repeat.set(L / 6, 10 / 6);
   flat(L, 10, cx, (BEACH.cal0 + BEACH.cal1) / 2, 0.07, new THREE.MeshStandardMaterial({ map: ct, roughness: 0.9 }));
@@ -531,34 +565,26 @@ function buildRio() {
   flat(L + 400, 1.0, cx - 200, BEACH.sea + 6, 0.02, foam(0.45), false);
   flat(L + 400, 0.8, cx - 200, BEACH.sea + 15, 0.0, foam(0.25), false);
   // mar
-  const sg = new THREE.PlaneGeometry(7000, 3400, 70, 40); sg.rotateX(-Math.PI / 2); sg.translate(0, -0.12, BEACH.sea - 4 + 1700);
+  const sg = new THREE.PlaneGeometry(16000, 9000, 90, 50); sg.rotateX(-Math.PI / 2); sg.translate(0, -0.12, 60 + 4500);
   const sp = sg.attributes.position, sc = new Float32Array(sp.count * 3), c1 = new THREE.Color('#58b3b0'), c2 = new THREE.Color('#1f6a8c'), c3 = new THREE.Color('#174c6e'), tc2 = new THREE.Color();
   for (let i = 0; i < sp.count; i++) { const k = (sp.getZ(i) - BEACH.sea) / 260; tc2.copy(c1).lerp(c2, THREE.MathUtils.clamp(k, 0, 1)).lerp(c3, THREE.MathUtils.clamp((k - 1) / 6, 0, 1)); sc[i * 3] = tc2.r; sc[i * 3 + 1] = tc2.g; sc[i * 3 + 2] = tc2.b; }
   sg.setAttribute('color', new THREE.BufferAttribute(sc, 3));
-  const wn = waveNormal(); wn.repeat.set(220, 110);
+  const wn = waveNormal(); wn.repeat.set(500, 280);
   seaMat = new THREE.MeshStandardMaterial({ envMap: ENV, envMapIntensity: 0.9, vertexColors: true, roughness: 0.1, metalness: 0.3, normalMap: wn, normalScale: new THREE.Vector2(0.35, 0.35) });
   const sea = new THREE.Mesh(sg, seaMat); sea.receiveShadow = true; scene.add(sea);
 
   // morros
-  mountain(735, 40, 190, 150, 155, { steep: 0.8, rock: 0.45, seed: 1 });               // Leme
-  mountain(470, -330, 260, 205, 170, { steep: 1, rock: 0.3, seed: 2, rotY: 0.4 });      // Babilônia
-  const urca = mountain(860, -240, 125, 190, 110, { steep: 0.6, rock: 0.6, seed: 3 });  // Urca
-  const pao = mountain(1010, -70, 105, 330, 128, { steep: 0.42, rock: 0.95, seed: 4, rotY: 0.5 }); // Pão de Açúcar
-  const corc = mountain(-380, -1250, 380, 470, 280, { steep: 1.7, rock: 0.55, seed: 5 }); // Corcovado
-  cristo(corc, 4);
-  [[-1300, -1550, 520, 520], [-800, -1700, 460, 470], [200, -1600, 520, 430], [900, -1500, 460, 380], [-1950, -1300, 460, 560], [1500, -1250, 420, 300]]
-    .forEach(([x, z, r, h], i) => mountain(x, z, r, h, r * 0.7, { steep: 1.2, rock: 0.25, seed: 10 + i }));
-  mountain(-1460, -110, 165, 400, 150, { steep: 1.5, rock: 0.7, seed: 20 });           // Dois Irmãos
-  mountain(-1330, -210, 140, 330, 130, { steep: 1.4, rock: 0.65, seed: 21 });
-  mountain(-2150, -60, 260, 560, 200, { steep: 0.45, rock: 0.8, seed: 22 });            // Pedra da Gávea
-  mountain(-620, 1350, 95, 55, 55, { steep: 0.7, rock: 0.6, seed: 30 });                // Cagarras
-  mountain(-500, 1420, 52, 34, 38, { steep: 0.7, rock: 0.6, seed: 31 });
-  mountain(-720, 1460, 42, 26, 30, { steep: 0.7, rock: 0.6, seed: 32 });
-  // bondinho
-  const pts = []; for (let i = 0; i <= 24; i++) { const t = i / 24, v = urca.clone().lerp(pao, t); v.y -= Math.sin(t * Math.PI) * 18; pts.push(v); }
-  scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: '#2b2b2b' })));
-  const bond = new THREE.Mesh(new THREE.BoxGeometry(5, 3.6, 3.4), new THREE.MeshStandardMaterial({ color: '#d7dde2', roughness: 0.4 }));
-  bond.position.copy(pts[9]).add(new THREE.Vector3(0, -2.4, 0)); scene.add(bond);
+  // morros com o relevo real
+  buildTerrain();
+  if (RELEVO) {
+    cristo(peakNear(-645, -2179, 90), 4);
+    const urca = peakNear(1478, -84, 70), pao = peakNear(1958, 73, 70);
+    urca.y += 2; pao.y += 2;
+    const pts = []; for (let i = 0; i <= 24; i++) { const t = i / 24, v = urca.clone().lerp(pao, t); v.y -= Math.sin(t * Math.PI) * 22; pts.push(v); }
+    scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: '#2b2b2b' })));
+    const bond = new THREE.Mesh(new THREE.BoxGeometry(5, 3.6, 3.4), new THREE.MeshStandardMaterial({ color: '#d7dde2', roughness: 0.4 }));
+    bond.position.copy(pts[9]).add(new THREE.Vector3(0, -2.4, 0)); scene.add(bond);
+  }
 
   // avenida Atlântica e rua lateral
   put('asphalt', (BEACH.x0 + 54) / 2, 0.03, 56, 54 - BEACH.x0, 0.06, 12); put('asphalt', (66 + BEACH.x1) / 2, 0.03, 56, BEACH.x1 - 66, 0.06, 12);
