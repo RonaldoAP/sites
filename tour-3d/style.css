@@ -7,7 +7,7 @@
   --glass:rgba(13,17,24,.86);
   --r:20px;--ease:cubic-bezier(.16,1,.3,1);
   --font:"Switzer",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --ivy:"ivypresto-display",Georgia,"Times New Roman",serif;
+
   --safe-b:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -33,7 +33,7 @@ svg{display:block}
 .ld-arc{stroke-dasharray:1;stroke-dashoffset:1;animation:arc 1.4s var(--ease) .15s forwards}
 @keyframes arc{to{stroke-dashoffset:0}}
 .ld-tag{color:var(--mute);font-size:15px;margin-bottom:34px}
-.ld-tag em{font-family:var(--ivy);font-style:italic;font-weight:400;font-size:21px;color:var(--sun2);letter-spacing:-.01em}
+.ld-tag em{font-family:var(--font);font-style:normal;font-weight:500;font-size:19px;color:var(--sun2);letter-spacing:-.01em}
 .ld-bar{height:2px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
 .ld-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--sun2));transform-origin:0 50%;transform:scaleX(0);transition:transform .35s var(--ease)}
 .ld-meta{display:flex;justify-content:space-between;margin-top:12px;color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums}
@@ -216,7 +216,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 .about-in{padding:24px}
 .about-mark{width:44px;height:44px;color:var(--text);margin-bottom:14px}
 .about h2{font-size:22px;line-height:1.2;letter-spacing:-.025em}
-.about h2 em{font-family:var(--ivy);font-style:italic;font-weight:400;color:var(--sun2);font-size:1.12em}
+.about h2 em{font-family:var(--font);font-style:normal;font-weight:inherit;color:var(--sun2)}
 .about p{color:var(--mute);margin-top:10px}
 .about-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .about-nums dt{font-size:11.5px;color:var(--mute)}
