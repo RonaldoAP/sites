@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0f1a1e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1a1e'/%3E%3Cg transform='translate%289 8%29 scale%28.58%29'%3E%3Cpath d='M5 66 V34 C5 16 30 16 30 34 V50 C30 64 50 64 50 50 V34 C50 16 75 16 75 34 V66' fill='none' stroke='%23efe9df' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='40' cy='9' r='7' fill='%23c98a5e'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://api.fontshare.com">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700&f[]=general-sans@400,500,600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700&f[]=general-sans@400,500,600&display=swap"></noscript>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap"></noscript>
 <link rel="preload" as="image" href="img/hero-orla.webp" fetchpriority="high">
 <style>
 :root{--ink:#0f1a1e;--ink2:#17252a;--sand:#efe9df;--sand2:#e5ddd0;--stone:#cfc5b6;--cop:#c98a5e;--cop2:#a8683f;--txt:#14191b;--mut:#5d625f;--lnm:rgba(239,233,223,.68);--pad:clamp(20px,4.6vw,84px);--eo:cubic-bezier(.16,1,.3,1);--ez:cubic-bezier(.76,0,.2,1)}
@@ -19,7 +19,7 @@ body{font-family:'General Sans',system-ui,-apple-system,sans-serif;font-size:17p
 img{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.d{font-family:'Cabinet Grotesk',sans-serif;font-weight:500;letter-spacing:-.03em;line-height:.98}
+.d{font-family:'General Sans',system-ui,sans-serif;font-weight:500;letter-spacing:-.025em;line-height:1.02}
 .h2{font-size:clamp(2.4rem,5.6vw,6rem)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .wa{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:99px;background:#25D366;color:#0b2414;font-weight:600;font-size:15px;white-space:nowrap;transition:transform .5s var(--eo),box-shadow .5s}
@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hd.lt{color:var(--txt)}
 .logo{display:flex;align-items:center;gap:12px}
 .logo svg{height:30px;width:auto;display:block}
-.logo b{font-family:'Cabinet Grotesk',sans-serif;font-weight:500;letter-spacing:.38em;font-size:15px}
+.logo b{font-family:'General Sans',system-ui,sans-serif;font-weight:500;letter-spacing:.38em;font-size:15px}
 .hd-r{display:flex;align-items:center;gap:14px}
 .wa-hd{height:44px;padding:0 18px;font-size:14px}
 /* menu flutuante */
@@ -73,9 +73,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero-b{grid-column:9/13;display:flex;flex-direction:column;gap:22px;padding-bottom:.5em}
 .hero-b p{max-width:34ch;font-size:17px;color:rgba(239,233,223,.9)}
 .hero-cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ln{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.12em}
 .ln>span{display:block}
-.js .hero .ln>span{transform:translateY(105%)}
+.js .hero .ln>span{transform:translateY(122%)}
 .ready .hero .ln>span{transform:none;transition:transform 1.4s var(--eo)}
 .ready .hero .ln:nth-child(2)>span{transition-delay:.08s}
 .ready .hero .ln:nth-child(3)>span{transition-delay:.16s}
@@ -94,7 +94,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mf-a img,.mf-b img{transform:scale(1.14)}
 .pr{grid-column:1/13;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:clamp(64px,10vh,110px);border-top:1px solid rgba(20,25,27,.16)}
 .pr div{padding-top:26px}
-.pr b{display:block;font-family:'Cabinet Grotesk',sans-serif;font-weight:500;font-size:clamp(1.4rem,2vw,2rem);letter-spacing:-.02em;margin-bottom:10px}
+.pr b{display:block;font-family:'General Sans',system-ui,sans-serif;font-weight:500;font-size:clamp(1.4rem,2vw,2rem);letter-spacing:-.02em;margin-bottom:10px}
 .pr p{color:var(--mut);max-width:34ch}
 
 /* empreendimentos - cartões empilhados */
@@ -122,7 +122,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .he-top p strong{color:var(--sand);font-weight:500}
 .he-sp{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(48px,8vh,90px);border-top:1px solid rgba(239,233,223,.16)}
 .he-sp div{padding:22px 20px 0 0}
-.he-sp b{display:block;font-family:'Cabinet Grotesk',sans-serif;font-weight:500;font-size:clamp(1.6rem,2.6vw,2.6rem);letter-spacing:-.02em}
+.he-sp b{display:block;font-family:'General Sans',system-ui,sans-serif;font-weight:500;font-size:clamp(1.6rem,2.6vw,2.6rem);letter-spacing:-.02em}
 .he-sp span{font-size:14px;color:var(--lnm)}
 .he-gal{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;margin-top:clamp(60px,10vh,120px)}
 .he-gal figure{overflow:hidden;position:relative}
@@ -156,7 +156,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .br-i{border-top:1px solid rgba(20,25,27,.16)}
 .br-i:last-child{border-bottom:1px solid rgba(20,25,27,.16)}
 .br-i button{display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:20px;padding:24px 0;text-align:left}
-.br-i b{font-family:'Cabinet Grotesk',sans-serif;font-weight:500;font-size:clamp(1.8rem,3.4vw,3.4rem);letter-spacing:-.03em;line-height:1;transition:color .4s,transform .6s var(--eo)}
+.br-i b{font-family:'General Sans',system-ui,sans-serif;font-weight:500;font-size:clamp(1.8rem,3.4vw,3.4rem);letter-spacing:-.03em;line-height:1;transition:color .4s,transform .6s var(--eo)}
 .br-i span{font-size:14px;color:var(--mut)}
 .br-i p{max-width:44ch;color:var(--mut);padding:0 0 26px;display:none}
 .br-i.on b{color:var(--cop2);transform:translateX(10px)}
@@ -177,7 +177,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .en-g .im img{transition:transform 1.4s var(--eo)}
 .en-g figure:hover .im img{transform:scale(1.05)}
 .en-g figcaption{padding-top:16px}
-.en-g b{display:block;font-family:'Cabinet Grotesk',sans-serif;font-weight:500;font-size:1.45rem;letter-spacing:-.02em}
+.en-g b{display:block;font-family:'General Sans',system-ui,sans-serif;font-weight:500;font-size:1.45rem;letter-spacing:-.02em}
 .en-g span{font-size:14px;color:var(--mut)}
 
 /* contato */
@@ -250,6 +250,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .js .nav{opacity:1;transform:translateX(-50%)}
  .ld{display:none}
 }
+.h2{text-wrap:balance}
+@media (min-width:901px){.h2.ct-t{font-size:clamp(2.4rem,4.7vw,5rem)}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -389,7 +391,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <section class="sec ct" id="contato" data-hd="dk">
  <figure class="ct-pic" data-rv><img src="img/contato-lounge.webp" alt="Sala de atendimento com maquete de duas torres brancas sobre mesa de pedra" loading="lazy" data-par></figure>
  <div class="ct-c">
-  <h2 class="h2 d fd">Venha ver a maquete de perto.</h2>
+  <h2 class="h2 d fd ct-t">Venha ver a maquete de perto.</h2>
   <p class="fd">Atendimento com hora marcada no nosso espaço em Copacabana, ou por vídeo, de onde você estiver.</p>
   <form class="fm fd" id="fm">
    <label>Nome<input name="n" autocomplete="name" required></label>
